@@ -35,6 +35,7 @@ recall.
 | `questions.md` | The 25 questions with reference answers, for reading |
 | `rubrics.md` | The grading criteria and target failure modes, for grading |
 | `data/questions.json` | Machine-readable version of both, one record per question |
+| `prompts/all-prompts.md` | The 25 questions as sent to a model, one copy-and-paste block each |
 | `parts/*.json` | The source files the dataset is built from, one per domain |
 | `PROTOCOL.md` | How questions were written, how responses are collected and graded |
 | `scoring/build_dataset.py` | Merges and validates `parts/` into the dataset and the Markdown views |
