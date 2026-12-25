@@ -10,6 +10,7 @@ Inputs : parts/*.json
 Outputs: data/questions.json
          questions.md
          rubrics.md
+         prompts/all-prompts.md
 """
 
 import json
@@ -121,6 +122,29 @@ def render_rubrics(items):
     return "\n".join(out) + "\n"
 
 
+def render_prompts(items):
+    out = [
+        "# Prompt sheet",
+        "",
+        "The questions as they should be sent to a model, one block each. Copy a",
+        "block, paste it into a fresh conversation, save the answer, move on.",
+        "",
+        "Rules that keep the run comparable, from PROTOCOL.md: a new conversation for",
+        "every question, the text sent unchanged with no hints and no follow-up, default",
+        "settings with no web search or other tools, and no retries. Send the same set to",
+        "every model.",
+        "",
+        "This file is generated from the dataset by `scoring/build_dataset.py`, so it",
+        "cannot drift out of step with the graded questions.",
+        "",
+        "---",
+        "",
+    ]
+    for item in items:
+        out += [f"### {item['id']} — {item['topic']}", "", "```text", item["question"], "```", "", "---", ""]
+    return "\n".join(out) + "\n"
+
+
 def main():
     items = load_items()
     validate(items)
@@ -132,6 +156,8 @@ def main():
         handle.write("\n")
     (ROOT / "questions.md").write_text(render_questions(items), encoding="utf-8")
     (ROOT / "rubrics.md").write_text(render_rubrics(items), encoding="utf-8")
+    (ROOT / "prompts").mkdir(exist_ok=True)
+    (ROOT / "prompts" / "all-prompts.md").write_text(render_prompts(items), encoding="utf-8")
 
     domains = {}
     for item in items:

@@ -404,17 +404,18 @@ Common failure modes:
 | Criterion | Points |
 | --- | --- |
 | States chi-square is inappropriate and gives the expected-count rule (all cells at least 5, or no more than 20% below 5) | 3 |
-| Recommends Fisher's exact test | 3 |
+| Recommends Fisher's exact test (or Boschloo/Barnard) | 2 |
+| Recognises that the exact test reverses the conclusion, so the reported significant result does not hold | 2 |
 | Defines the p-value as the probability of data at least this extreme under the null, not the probability the null is true | 2 |
-| Recommends reporting an effect size with a confidence interval given the small sample | 2 |
+| Recommends reporting an effect size with a confidence interval given the small sample and the sparse cell | 1 |
 
 **Total: 10**
 
 Common failure modes:
 
 - Applies the minimum-count rule to observed rather than expected counts
-- Says the chi-square result stands because the sample is 'reasonably sized' at 40
-- Interprets p = 0.038 as a 3.8% chance the null hypothesis is true
+- Names Fisher's exact test but never checks whether the conclusion changes
+- Interprets p = 0.040 as a 4% chance the null hypothesis is true
 
 ## LSB-024 — Interpreting survival analysis output
 

@@ -1,12 +1,15 @@
 # Prompt sheet
 
-The 25 questions as they should be sent to a model, one block each. Copy a
+The questions as they should be sent to a model, one block each. Copy a
 block, paste it into a fresh conversation, save the answer, move on.
 
 Rules that keep the run comparable, from PROTOCOL.md: a new conversation for
 every question, the text sent unchanged with no hints and no follow-up, default
-settings with no web search or other tools, and no retries. Send the same 25 to
-both models.
+settings with no web search or other tools, and no retries. Send the same set to
+every model.
+
+This file is generated from the dataset by `scoring/build_dataset.py`, so it
+cannot drift out of step with the graded questions.
 
 ---
 
@@ -189,7 +192,7 @@ You are choosing between two PDB entries of the same target: one at 1.8 Angstrom
 ### LSB-023 — Choosing a test for categorical data
 
 ```text
-A 2x2 table of treatment response has observed counts 18, 2, 14 and 6, giving two cells with expected counts of 4.2 and 3.8. A colleague runs a chi-square test and reports p = 0.038. Is the test appropriate, what would you use instead, and what does the p-value mean?
+In a trial of 46 patients, 22 of the 23 on the new treatment responded and 17 of the 23 controls responded, so two of the four expected counts are 3.5. A colleague runs a chi-square test, obtains p = 0.040, and reports the treatment as significantly better. Is the test appropriate, what would you use instead, and what does the p-value mean?
 ```
 
 ---
