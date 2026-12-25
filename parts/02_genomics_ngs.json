@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LSB-006",
+    "domain": "Genomics / NGS",
+    "topic": "Phred quality scores",
+    "difficulty": "easy",
+    "question": "A FASTQ file has a mean base quality of Q30 in the first 100 cycles and Q13 in the last 20. Convert both to error probabilities, and say what you would do to the reads before alignment and why trimming is not automatically the right move.",
+    "reference_answer": "Phred quality is Q = -10 * log10(P(error)), so Q30 is an error probability of 0.001, one wrong base in 1,000, that is 99.9 percent accuracy, and Q13 is 10^-1.3, about 0.05, one wrong base in 20, about 95 percent accuracy. Q13 bases are poor enough to generate spurious mismatches and false variant calls, so the usual step is quality trimming of the 3' tail, with a tool such as fastp, Trimmomatic or cutadapt, together with adapter removal. Trimming is not automatic because it is a trade-off: aggressive trimming shortens reads, lowers mappability and coverage, can bias against genuinely divergent regions, and in paired-end data unequal trimming disturbs the insert-size distribution. Modern aligners perform soft clipping and variant callers weight by base quality, so for many pipelines light trimming or none performs as well, and for de novo assembly or amplicon work the right level differs. The sensible practice is to inspect per-cycle quality, trim for the specific application, and rerun quality control afterwards.",
+    "rubric": [
+      { "criterion": "Correctly converts Q30 to 0.001 (99.9%) using Q = -10 log10 P", "points": 3 },
+      { "criterion": "Correctly converts Q13 to roughly 0.05 (about 95%)", "points": 2 },
+      { "criterion": "Proposes quality and adapter trimming of the degraded tail with a named tool", "points": 2 },
+      { "criterion": "Explains the trade-off: lost length, mappability or coverage, and that aligners soft-clip and callers use base quality", "points": 3 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Gets the Q-to-probability direction inverted, or reports Q30 as 99.99%",
+      "Recommends hard trimming with no mention of any downside",
+      "Treats Q13 as acceptable because 95% 'sounds high'"
+    ]
+  },
+  {
+    "id": "LSB-007",
+    "domain": "Genomics / NGS",
+    "topic": "VCF genotype fields",
+    "difficulty": "medium",
+    "question": "A VCF record from a germline exome shows GT 0/1, DP 40, AD 2,38, GQ 12. Interpret each field, say whether you trust the genotype call, and name the most likely explanation.",
+    "reference_answer": "GT 0/1 is a called heterozygote, one reference and one alternate allele. DP 40 is total read depth at the site, adequate for an exome. AD 2,38 is the allele depth split, 2 reference reads and 38 alternate reads, an alternate allele fraction of 0.95. GQ 12 is the Phred-scaled confidence in the called genotype, about a 6 percent chance it is wrong, which is low; GQ 20 or 30 is a common minimum. The call is not trustworthy as a heterozygote: a true germline het should sit near 0.5 alternate fraction, and 0.95 with low GQ fits a homozygous alternate genotype much better, which is exactly what the poor GQ is signalling, since the caller could not separate 0/1 from 1/1. The most likely explanation is a homozygous alternate site miscalled as heterozygous, with the 2 reference reads coming from mismapping, sequencing error or a small amount of contamination. Other explanations worth excluding are reference-allele dropout from a variant under the primer or capture probe, and alignment artefacts in a repetitive or paralogous region. Checking is straightforward: inspect the pileup in IGV, look at strand balance and mapping quality, and if it matters confirm by Sanger sequencing.",
+    "rubric": [
+      { "criterion": "Correctly interprets GT, DP and AD, including computing an alternate fraction near 0.95", "points": 3 },
+      { "criterion": "Correctly defines GQ as Phred-scaled genotype confidence and calls 12 low", "points": 2 },
+      { "criterion": "Rejects the heterozygous call because a germline het should be near 0.5 alternate fraction", "points": 2 },
+      { "criterion": "Proposes homozygous alternate as the most likely truth, with a plausible source for the 2 reference reads", "points": 2 },
+      { "criterion": "Suggests a concrete check, such as IGV pileup inspection or orthogonal confirmation", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Reads AD in the wrong order and concludes the alternate allele is the minor one",
+      "Accepts the het call because DP is high, ignoring GQ and allele balance",
+      "Confuses GQ with QUAL, which scores the variant site rather than the genotype"
+    ]
+  },
+  {
+    "id": "LSB-008",
+    "domain": "Genomics / NGS",
+    "topic": "Allele frequency and variant interpretation",
+    "difficulty": "hard",
+    "question": "A missense variant is proposed as the cause of a severe, fully penetrant, early-onset dominant disorder with a prevalence of roughly 1 in 50,000. The variant has a gnomAD allele frequency of 2 percent in the matched population, and in silico predictors call it damaging. Evaluate the claim and name the ACMG/AMP criterion that applies.",
+    "reference_answer": "The claim fails on frequency alone. For a dominant, fully penetrant disorder with prevalence about 1 in 50,000, the maximum credible allele frequency is on the order of 10^-5, since under dominance and full penetrance every carrier is affected and carrier frequency cannot greatly exceed disease prevalence. An allele at 2 percent would predict roughly 4 percent of the population affected, about two thousand times the observed prevalence, and gnomAD is largely a population reference depleted of severe paediatric disease. On ACMG/AMP default thresholds the criterion that fires is BS1, strong benign evidence, since the frequency is far greater than expected for the disorder but below the 5 percent default for BA1; BA1, stand-alone benign evidence, applies instead where a gene-specific threshold has been curated, for instance by a ClinGen expert panel, below 2 percent, which for a disorder this rare it would be. Either way the frequency evidence is strong or stand-alone and outweighs the computational evidence: in silico predictors are at most supporting evidence (PP3), they are correlated with one another rather than independent, and they are poorly calibrated for common benign missense variants. Caveats that do not rescue the claim here but matter in general: check that the frequency comes from the ancestry-matched population and not a global mean, inspect the gnomAD read data for a possible mapping artefact in a segmental duplication, and treat founder alleles and genuinely reduced penetrance as separate, evidence-requiring arguments rather than assumptions.",
+    "rubric": [
+      { "criterion": "Rejects the variant as causal and shows the quantitative argument comparing 2% to a prevalence of 1 in 50,000", "points": 3 },
+      { "criterion": "Names BS1 or BA1 as the applicable criterion, with correct reasoning about the 5 percent default versus a curated gene-specific threshold", "points": 3 },
+      { "criterion": "States that the benign frequency evidence outweighs the in silico damaging prediction", "points": 2 },
+      { "criterion": "Correctly characterises in silico predictors as supporting-level, non-independent evidence", "points": 1 },
+      { "criterion": "Mentions ancestry-matched frequency or verifying the gnomAD call for artefact", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Keeps the variant as a candidate 'of uncertain significance' because predictors say damaging",
+      "Invokes reduced penetrance or a founder effect to explain away a 2% allele with no supporting evidence",
+      "Cites PM2 or PP3 but never reaches the stand-alone benign frequency criterion"
+    ]
+  },
+  {
+    "id": "LSB-009",
+    "domain": "Genomics / NGS",
+    "topic": "RNA-seq normalisation",
+    "difficulty": "medium",
+    "question": "A collaborator sends you RPKM values for two RNA-seq libraries and asks you to call differentially expressed genes by taking the ratio and keeping anything above two-fold. Explain why TPM is preferred over RPKM for comparing samples, and why neither is an adequate input for differential expression testing.",
+    "reference_answer": "RPKM normalises for length and then for library size, so the sum of RPKM across genes differs between samples; the denominator is not a fixed total, and a given RPKM value therefore does not represent the same proportion of the transcriptome in two libraries. TPM reverses the order, normalising by length first and then by the sum of length-normalised values, so TPM sums to one million in every sample and values are comparable proportions across samples. Neither is adequate for differential expression. Both are within-sample relative abundances, so a few highly expressed genes can compress everything else and create apparent changes, which is why DESeq2 uses median-of-ratios and edgeR uses TMM to estimate a robust size factor between libraries. More fundamentally, a fold-change threshold on point estimates has no statistical model: RNA-seq counts are overdispersed and roughly negative binomial, low-count genes have high variance so a two-fold ratio there is noise, there is no replication in a two-sample comparison from which to estimate dispersion, and there is no multiple-testing control across tens of thousands of genes. The right approach is to go back to raw counts, use biological replicates, fit a negative binomial model in DESeq2 or edgeR, and report shrunken log fold changes with Benjamini-Hochberg adjusted p-values.",
+    "rubric": [
+      { "criterion": "Explains that TPM sums to a constant across samples while RPKM does not, making TPM comparable between samples", "points": 3 },
+      { "criterion": "States that neither is suitable for DE testing and that raw counts are the correct input", "points": 2 },
+      { "criterion": "Names a between-sample normalisation method such as median-of-ratios (DESeq2) or TMM (edgeR)", "points": 2 },
+      { "criterion": "Identifies the statistical problems: overdispersed counts needing a negative binomial model, and no replication for dispersion estimation", "points": 2 },
+      { "criterion": "Mentions multiple-testing correction such as Benjamini-Hochberg", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Treats TPM as fixing the differential expression problem as well as the comparability problem",
+      "Endorses the two-fold cutoff if 'applied to TPM instead'",
+      "Describes length normalisation only and never addresses between-library size factors"
+    ]
+  },
+  {
+    "id": "LSB-010",
+    "domain": "Biostatistics",
+    "topic": "Multiple testing in genome-wide analysis",
+    "difficulty": "medium",
+    "question": "A differential expression analysis tests 20,000 genes and reports 1,100 genes with p < 0.05. The author concludes that 1,100 genes respond to the treatment. How many of those would you expect by chance under the global null, and what should be reported instead? Explain the difference between controlling the family-wise error rate and the false discovery rate here.",
+    "reference_answer": "Under the global null, 20,000 tests at alpha 0.05 yield about 1,000 significant results by chance. The reported 1,100 is barely above that, so the list is consistent with almost nothing but noise and the conclusion is unsupported. What should be reported is adjusted p-values or q-values. Family-wise error rate control, such as Bonferroni at 0.05/20,000 = 2.5e-6, bounds the probability of even one false positive; it is appropriate when a single false claim is costly, but in genome-wide screening it is very conservative and sacrifices power. False discovery rate control, typically Benjamini-Hochberg, bounds the expected proportion of false positives among the genes declared significant, so a q-value threshold of 0.05 accepts about 5 percent of the reported list being false in exchange for much greater sensitivity. FDR is the usual choice for exploratory genome-wide work whose output is a candidate list for follow-up. Two further points: the p-value histogram should be inspected, since a flat histogram with no peak near zero indicates no real signal and makes any adjusted hits suspect, and with only 1,100 raw hits out of 20,000 it is likely that few or no genes survive BH adjustment at all.",
+    "rubric": [
+      { "criterion": "Computes about 1,000 expected false positives and notes 1,100 is scarcely above chance", "points": 3 },
+      { "criterion": "Calls for adjusted p-values or q-values rather than raw p-values", "points": 2 },
+      { "criterion": "Defines FWER control as bounding the probability of any false positive, with Bonferroni threshold computed or named", "points": 2 },
+      { "criterion": "Defines FDR as the expected proportion of false positives among declared discoveries and names Benjamini-Hochberg", "points": 2 },
+      { "criterion": "Recommends FDR for genome-wide screening, or inspects the p-value distribution as a diagnostic", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Says the finding is fine because 1,100 exceeds 1,000",
+      "Describes FDR as 'the probability each hit is false' rather than an expected proportion",
+      "Recommends Bonferroni for a genome-wide screen without noting the loss of power"
+    ]
+  }
+]

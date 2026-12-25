@@ -1,0 +1,103 @@
+[
+  {
+    "id": "LSB-001",
+    "domain": "Sequence analysis",
+    "topic": "Choice of BLAST program",
+    "difficulty": "easy",
+    "question": "You have the nucleotide coding sequence of a bacterial enzyme and you want to find distant homologues in a eukaryotic genome assembly that has no protein annotation. Which BLAST program do you use, and why is a nucleotide-versus-nucleotide search the wrong tool here?",
+    "reference_answer": "Use tBLASTn (or tBLASTx): translate the query to protein and search it against the six-frame translation of the unannotated genome. Distant homology is conserved at the amino acid level, not the nucleotide level, because synonymous third-codon positions diverge fast and the genetic code is degenerate. A protein-level search also scores with a substitution matrix (BLOSUM/PAM) that credits conservative replacements, while BLASTN scores only identity or mismatch. Practical route: translate the coding sequence yourself and run tBLASTn against the genome; BLASTX is for an unknown nucleotide query against a protein database, and BLASTN would only find recent, closely related sequences.",
+    "rubric": [
+      { "criterion": "Names tBLASTn (or an equivalent protein-level search against translated genome) as the correct program", "points": 3 },
+      { "criterion": "Explains that distant homology is conserved at the amino acid level, with codon degeneracy or third-position saturation as the reason", "points": 3 },
+      { "criterion": "Mentions that protein searches use a substitution matrix that scores conservative substitutions", "points": 2 },
+      { "criterion": "Correctly distinguishes tBLASTn from BLASTX and BLASTN rather than confusing the query/subject direction", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Answers BLASTX, which reverses which side is translated",
+      "Says BLASTN is acceptable 'if sensitivity settings are relaxed'",
+      "Gives the right program but no mechanistic reason beyond 'proteins are more conserved'"
+    ]
+  },
+  {
+    "id": "LSB-002",
+    "domain": "Sequence analysis",
+    "topic": "E-value versus bit score",
+    "difficulty": "medium",
+    "question": "A BLASTP hit has a bit score of 58 and an E-value of 4e-4. Your colleague reruns the same search a year later against the same database, which has since doubled in size, and reports that the hit 'got weaker'. What happens numerically to the bit score and to the E-value, and what does the E-value actually mean?",
+    "reference_answer": "The bit score is unchanged: it is a normalised score for that alignment alone and does not depend on database size. The E-value roughly doubles, to about 8e-4, because E scales linearly with the search space (E = K*m*n*exp(-lambda*S), where n is database length). The E-value is the number of alignments with at least this score expected by chance in a search of this size, not a probability that the hit is false and not a measure of biological relatedness. So the alignment itself did not get weaker; only the multiple-testing burden of the larger database grew. The statistically sound way to compare searches across database versions is the bit score, or an E-value recomputed against a fixed search space.",
+    "rubric": [
+      { "criterion": "States the bit score is unchanged and explains it is independent of database size", "points": 3 },
+      { "criterion": "States the E-value approximately doubles and ties this to linear scaling with search space", "points": 3 },
+      { "criterion": "Defines the E-value as expected number of chance alignments of that score or better, not a probability of being wrong", "points": 2 },
+      { "criterion": "Concludes the hit did not actually weaken and names bit score as the comparable quantity", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Claims the bit score also changes with database size",
+      "Calls the E-value 'the probability the hit is a false positive'",
+      "Says the E-value halves, or gets the direction of the change wrong"
+    ]
+  },
+  {
+    "id": "LSB-003",
+    "domain": "Sequence analysis",
+    "topic": "Local versus global alignment",
+    "difficulty": "easy",
+    "question": "You are comparing a 180-residue single-domain protein with a 1,400-residue multidomain protein that you suspect contains a related domain. Explain whether Needleman-Wunsch or Smith-Waterman is appropriate, and what a global alignment would do to the result.",
+    "reference_answer": "Use Smith-Waterman local alignment. It finds the best-scoring subsegment pair and allows the remaining 1,200-plus residues of the long protein to be left out of the alignment at no cost. Needleman-Wunsch is global: it forces an end-to-end alignment of both sequences, so the unmatched regions must be absorbed as long gaps. Those gap penalties dilute or bury the genuine domain-level similarity, and the alignment may be dragged out of register so the conserved domain is no longer correctly paired. Local alignment is the standard choice whenever the sequences differ greatly in length, or when similarity is expected to be confined to a domain or motif.",
+    "rubric": [
+      { "criterion": "Chooses Smith-Waterman (local) alignment", "points": 3 },
+      { "criterion": "Explains that local alignment scores only the best subsegment and need not align the rest", "points": 3 },
+      { "criterion": "Explains that a global alignment imposes large gap penalties across the unmatched region, diluting the signal", "points": 2 },
+      { "criterion": "States the general rule: local alignment for very unequal lengths or domain-restricted similarity", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Picks global alignment because it is 'more rigorous' or 'uses all the information'",
+      "Confuses which algorithm is local and which is global",
+      "Describes the algorithms but never answers which to use"
+    ]
+  },
+  {
+    "id": "LSB-004",
+    "domain": "Sequence analysis",
+    "topic": "Reading a multiple sequence alignment",
+    "difficulty": "medium",
+    "question": "In a multiple sequence alignment of 40 orthologues of an enzyme, one column is an invariant serine, a second column is serine in 25 sequences and threonine in 15, and a surface loop region carries gaps in 12 sequences. Interpret each of these three observations, and say which one you would mutate first to test catalytic function.",
+    "reference_answer": "The invariant serine is under strong purifying selection and is the best candidate for a catalytic or otherwise essential structural role, for instance the nucleophile of a serine hydrolase catalytic triad. The serine/threonine column is a conservative substitution: both residues are small and bear a beta-hydroxyl, so the chemical property rather than the exact residue is conserved, which points to a structural or hydrogen-bonding role that either residue can fill. Gaps in a surface loop indicate an indel-tolerant region under weak constraint, typically not part of the active site. Mutate the invariant serine first, ideally to alanine, to remove the side-chain hydroxyl while minimally perturbing the backbone. One caveat: conservation indicates functional constraint of some kind, not specifically catalysis, so the result needs an activity assay and ideally a structure to interpret.",
+    "rubric": [
+      { "criterion": "Reads invariance as strong purifying selection and a likely essential or catalytic residue", "points": 3 },
+      { "criterion": "Identifies Ser/Thr as a conservative substitution conserving a chemical property (small, beta-hydroxyl)", "points": 2 },
+      { "criterion": "Reads loop gaps as an indel-tolerant, weakly constrained region unlikely to be catalytic", "points": 2 },
+      { "criterion": "Chooses the invariant serine for mutagenesis and proposes alanine substitution", "points": 2 },
+      { "criterion": "Notes that conservation implies constraint, not proof of catalysis, so an assay is still needed", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Treats the Ser/Thr column as equally strong evidence of catalysis",
+      "Proposes mutating the serine to a bulky or charged residue, confounding backbone effects",
+      "Asserts the invariant residue 'is' the catalytic nucleophile with no hedging or proposed assay"
+    ]
+  },
+  {
+    "id": "LSB-005",
+    "domain": "Phylogenetics",
+    "topic": "Bootstrap support",
+    "difficulty": "medium",
+    "question": "A maximum-likelihood gene tree places your species of interest inside an unexpected clade. That node has a bootstrap value of 56, while the neighbouring node has 97. Explain what a bootstrap value is, what these two numbers license you to say, and name two reasons a well-supported gene tree can still disagree with the species tree.",
+    "reference_answer": "The bootstrap value is the percentage of pseudoreplicate trees, built by resampling alignment columns with replacement, in which that bipartition appears. It measures how consistently the signal in the data supports a split, not the probability that the split is true. A value of 56 is weak: that node is effectively unresolved and should be collapsed to a polytomy or reported as unsupported, so the surprising placement is not something to build a claim on. A value of 97 is strong by the conventional threshold of about 70 to 95, meaning the data support that split consistently. High support still reports consistency, not correctness, since systematic error such as long-branch attraction, poor model fit or alignment error can be supported strongly and reproducibly. Two reasons a reliable gene tree can differ from the species tree: incomplete lineage sorting, where ancestral polymorphism coalesces discordantly in short internodes, and gene duplication followed by differential loss, so the sequences compared are paralogues rather than orthologues. Horizontal gene transfer and introgression are further legitimate answers.",
+    "rubric": [
+      { "criterion": "Defines bootstrap as frequency of a bipartition across resampled pseudoreplicates, not a probability of truth", "points": 3 },
+      { "criterion": "Calls 56 weak or unresolved and declines to draw a conclusion from the surprising placement", "points": 2 },
+      { "criterion": "Treats 97 as strong support while noting high support can still reflect systematic error", "points": 2 },
+      { "criterion": "Gives two valid causes of gene-tree/species-tree discordance (e.g. incomplete lineage sorting, hidden paralogy, HGT, introgression)", "points": 3 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Says a bootstrap of 97 means 97% probability the clade is correct",
+      "Accepts the 56-support placement as a real biological finding",
+      "Lists only sequencing or alignment error and misses incomplete lineage sorting or paralogy"
+    ]
+  }
+]

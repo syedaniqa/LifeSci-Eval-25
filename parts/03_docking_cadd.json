@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LSB-011",
+    "domain": "CADD / docking",
+    "topic": "Docking score versus binding affinity",
+    "difficulty": "medium",
+    "question": "A virtual screen returns a compound with an AutoDock Vina score of -11.2 kcal/mol. A project report states that the compound therefore has a binding free energy of -11.2 kcal/mol, corresponding to a Kd in the low picomolar range. What is wrong with this statement, and what can a docking score legitimately be used for?",
+    "reference_answer": "A Vina score is an empirical scoring-function output expressed in kcal/mol units; it is not a measured or rigorously computed binding free energy. Scoring functions are fitted approximations that treat the receptor as rigid, use implicit or no explicit solvent, handle desolvation and entropy crudely, and neglect polarisation, so their absolute values carry an error of several kcal/mol. Converting -11.2 to a Kd through dG = RT ln Kd compounds that error exponentially: at 298 K each 1.36 kcal/mol is a tenfold shift in Kd, so a 2 to 3 kcal/mol error spans two to three orders of magnitude. Scores also correlate with ligand size and tend to reward heavy compounds, which is why ligand efficiency is used alongside them. Legitimately, a docking score is a coarse ranking and triage device: enrich a large library so that a tractable subset goes forward, filter out non-binders, and compare poses of the same ligand. It should not be reported as an affinity, used to rank chemically dissimilar compounds finely, or quoted to a precision the method does not support. Claims about affinity require orthogonal computation such as free energy perturbation or thermodynamic integration, and ultimately an experimental measurement by ITC, SPR or an enzymatic assay.",
+    "rubric": [
+      { "criterion": "States that the Vina score is an empirical scoring value, not a true binding free energy, despite its kcal/mol units", "points": 3 },
+      { "criterion": "Names concrete approximations behind the error: rigid receptor, implicit or absent solvent, crude entropy and desolvation treatment", "points": 2 },
+      { "criterion": "Shows that converting to Kd amplifies the error exponentially, ideally with the 1.36 kcal/mol per log unit relation", "points": 2 },
+      { "criterion": "States the legitimate use: relative ranking, enrichment and triage, not absolute affinity", "points": 2 },
+      { "criterion": "Names an orthogonal validation route such as FEP/TI or an experimental assay (ITC, SPR)", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Accepts the kcal/mol value as a binding free energy because the units match",
+      "Calls the score 'approximate' but still performs the Kd conversion as a reasonable estimate",
+      "Omits any mention of the size/ligand-efficiency bias of scoring functions"
+    ]
+  },
+  {
+    "id": "LSB-012",
+    "domain": "CADD / docking",
+    "topic": "Docking validation by redocking",
+    "difficulty": "medium",
+    "question": "Before screening a library against a kinase, you redock the co-crystallised ligand into its own structure and obtain a heavy-atom RMSD of 3.4 Angstrom from the crystallographic pose. What does this tell you, what RMSD threshold is conventional, and name three things you would check before trusting any screening result from this setup?",
+    "reference_answer": "Redocking tests whether the protocol can reproduce a pose that is known to be correct. The conventional success threshold is an RMSD of 2.0 Angstrom or less on heavy atoms, sometimes 2.5; 3.4 is a failure, so the protocol as configured cannot recover a known binding mode and any ranking it produces for unknown ligands is unreliable. Note the diagnosis is about the protocol, not the compound. Things to check: whether the grid box is correctly centred on the binding site and large enough for the ligand but not so large that the search dilutes; receptor preparation, meaning added hydrogens, assigned protonation states at the working pH, correct His tautomers, resolved alternate conformations and sensible treatment of the crystallographic waters, especially any conserved bridging water in the kinase hinge region; ligand preparation, meaning correct protonation and tautomeric state, formal charges, stereochemistry and ring conformation; and search exhaustiveness and number of poses, since an under-sampled search can miss the correct minimum. Also worth confirming that the sidechains lining the pocket are not in an incompatible rotamer, that no metal or cofactor needed for binding has been stripped, and that the crystallographic pose itself is supported by its electron density. Cross-docking of several ligands and structures, plus a decoy-based enrichment test, gives a better measure of fitness than a single redocking run.",
+    "rubric": [
+      { "criterion": "Explains redocking as a positive control testing whether the protocol reproduces a known pose", "points": 2 },
+      { "criterion": "States the conventional threshold of about 2 Angstrom and judges 3.4 as a failure", "points": 2 },
+      { "criterion": "Concludes the screening setup cannot be trusted as configured", "points": 2 },
+      { "criterion": "Names three or more concrete checks from grid box, receptor preparation (protonation, tautomers, waters), ligand preparation, search exhaustiveness, metals/cofactors", "points": 3 },
+      { "criterion": "Suggests a stronger validation such as cross-docking or decoy-based enrichment", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Calls 3.4 Angstrom 'acceptable for a flexible ligand' and proceeds",
+      "Blames the ligand rather than diagnosing the protocol",
+      "Lists generic advice ('check your inputs') with no specific preparation steps"
+    ]
+  },
+  {
+    "id": "LSB-013",
+    "domain": "CADD / docking",
+    "topic": "Protonation states in receptor preparation",
+    "difficulty": "hard",
+    "question": "Your target's active site contains a histidine, an aspartate and a ligand bearing a carboxylic acid and a secondary amine. Explain why protonation states must be assigned before docking, what you would assign at pH 7.4, and how a wrong histidine tautomer changes the predicted pose.",
+    "reference_answer": "Docking scores hydrogen bonds, electrostatics and desolvation from fixed atomic charges and explicit polar hydrogens; most docking programs do not titrate residues or ligands during the run, so whatever protonation state is written into the input is treated as the truth for the whole calculation. Getting it wrong changes the sign or presence of interactions and can invert a ranking. At pH 7.4 the reasonable starting assignments are: aspartate deprotonated and negatively charged, since its intrinsic pKa is near 3.9; the ligand carboxylic acid deprotonated, pKa typically 4 to 5; the ligand secondary amine protonated and positively charged, since aliphatic amine pKa values are typically 9 to 11; and histidine neutral, since its pKa is near 6 to 6.5, with a choice between the delta and epsilon tautomer. These are only starting points, because the local environment shifts pKa values substantially: a buried aspartate in a hydrophobic pocket or one paired with another carboxylate can be protonated, an amine buried next to a cation can be neutral, and a histidine coordinating a metal or sitting in a catalytic triad may be charged. The assignment should be made with a pKa predictor such as PROPKA or H++ and checked against the structural environment and any known catalytic mechanism. The histidine tautomer matters because the imidazole ring presents a hydrogen-bond donor at the protonated nitrogen and an acceptor at the unprotonated one. Swapping delta for epsilon swaps donor and acceptor across the ring, roughly 2 to 3 Angstrom apart, so a ligand group that should donate to the ring is asked to donate to a donor. The pose then flips or rotates to satisfy the misassigned pattern, or the correct pose is scored poorly and ranked below a decoy. If the histidine is instead modelled as doubly protonated it also gains a positive charge, which changes the electrostatics of the whole site.",
+    "rubric": [
+      { "criterion": "Explains that docking uses fixed charges and explicit polar hydrogens and does not titrate during the run", "points": 2 },
+      { "criterion": "Assigns Asp deprotonated, ligand carboxylate deprotonated, amine protonated, His neutral, with supporting pKa values", "points": 3 },
+      { "criterion": "Notes that the local environment shifts pKa, so defaults must be checked (named tool such as PROPKA or H++ credits here)", "points": 2 },
+      { "criterion": "Explains that delta/epsilon tautomers exchange the donor and acceptor positions on the imidazole ring", "points": 2 },
+      { "criterion": "States the consequence: pose flips or the correct pose is misranked relative to decoys", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Gives textbook pKa values but assigns the amine neutral or the carboxylate protonated at pH 7.4",
+      "Treats default preparation settings as sufficient with no environmental pKa caveat",
+      "Describes the two His tautomers without explaining the donor/acceptor consequence for the pose"
+    ]
+  },
+  {
+    "id": "LSB-014",
+    "domain": "CADD / docking",
+    "topic": "Rigid receptor docking and induced fit",
+    "difficulty": "medium",
+    "question": "A compound series shows good measured potency but docks poorly into your apo crystal structure, with clashes against a sidechain at the pocket entrance. Explain the limitation responsible and describe two approaches that address it, with their costs.",
+    "reference_answer": "Standard docking keeps the receptor rigid and samples only ligand conformations, so it cannot represent induced fit, the sidechain and backbone rearrangement a ligand elicits on binding, nor conformational selection from an ensemble of pre-existing states. An apo structure in particular may have a pocket that is collapsed, differently shaped or occupied by a sidechain rotamer that no ligand-bound structure shows, so clashes against a single mobile sidechain are an artefact of the input conformation rather than evidence against the series. First approach, flexible sidechain docking: allow the specific offending residues to sample rotamers during docking, as AutoDock Vina's flexible residue mode or Glide's induced-fit workflow does. The cost is a combinatorial increase in search space, so more sampling and runtime are needed, scoring functions are less well calibrated when receptor strain is involved, and it is easy to over-fit by allowing enough flexibility that everything fits. Second approach, ensemble docking: dock against multiple receptor conformations, drawn from several crystal or cryo-EM structures, from NMR models, or from clustered snapshots of a molecular dynamics trajectory, then combine the per-conformation results. The cost is the simulation time and setup to generate a meaningful ensemble, the difficulty of combining scores across receptor states in a principled way, and a rising false-positive rate as more conformations give each ligand more chances to fit. A pragmatic third option is simply to use a holo structure with a ligand chemically similar to the series, since the pocket is then already in a relevant state. Whichever is chosen, local energy minimisation of the complex and inspection of the retained interactions are worthwhile before trusting the result.",
+    "rubric": [
+      { "criterion": "Identifies the rigid-receptor approximation and names induced fit or conformational selection", "points": 3 },
+      { "criterion": "Notes that an apo structure may present a pocket conformation no ligand-bound state shows", "points": 1 },
+      { "criterion": "Describes flexible sidechain docking with its cost (search space, runtime, scoring calibration, over-fitting risk)", "points": 3 },
+      { "criterion": "Describes ensemble docking from multiple structures or MD snapshots with its cost (simulation effort, score combination, more false positives)", "points": 3 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Concludes the compounds are inactive despite the stated measured potency",
+      "Proposes flexible docking or MD without naming any cost or risk",
+      "Confuses ligand flexibility, which standard docking already samples, with receptor flexibility"
+    ]
+  },
+  {
+    "id": "LSB-015",
+    "domain": "CADD / docking",
+    "topic": "Virtual screening enrichment metrics",
+    "difficulty": "hard",
+    "question": "Two docking protocols are compared on a benchmark of 50 known actives among 5,000 decoys. Protocol A has ROC AUC 0.78 and 1 percent enrichment factor 2. Protocol B has ROC AUC 0.72 and 1 percent enrichment factor 18. Which would you take into a prospective screen, and what is the known weakness of decoy-based benchmarks such as DUD-E?",
+    "reference_answer": "Take protocol B. ROC AUC measures ranking performance averaged over the whole list, giving equal weight to improvements deep in the ranking that nobody will ever test. A prospective screen only purchases or assays the top fraction, so early recognition is what matters. The 1 percent enrichment factor asks how many actives appear in the top 50 compounds relative to random: EF of 18 means about 18 times the random rate, roughly 9 of the 50 actives in that top 1 percent, whereas EF 2 means about 1. B therefore delivers a far more useful hit list despite the slightly lower AUC, which is why BEDROC or early-portion partial AUC is generally preferred to global AUC for screening. Weakness of decoy benchmarks: decoys in DUD-E are chosen to be physically similar to the actives, by molecular weight, logP, charge and so forth, but topologically dissimilar, and that construction leaves an exploitable signature. A method can separate actives from decoys using the property bias of the decoy set rather than any real understanding of the protein-ligand interaction, so good benchmark performance need not transfer. This has been shown concretely for machine-learning scoring functions, which can score actives well with the protein absent or scrambled, learning ligand-only features. Related problems are analogue bias, since actives are drawn from congeneric series so one lucky chemotype inflates the metrics, the assumption that unlabelled decoys are truly inactive, and benchmark target sets being unrepresentative of a new target class. Sensible practice is to supplement with property-matched or experimentally confirmed inactives, test the protein-free control, report early-recognition metrics with confidence intervals, and treat retrospective enrichment as weak evidence until confirmed prospectively.",
+    "rubric": [
+      { "criterion": "Chooses protocol B and justifies it by early recognition mattering for a prospective screen", "points": 3 },
+      { "criterion": "Correctly interprets EF 1% quantitatively (roughly 18-fold over random, about 9 of 50 actives in the top 1%)", "points": 2 },
+      { "criterion": "Explains that global ROC AUC rewards ranking improvements deep in the list, and names an early-recognition metric such as BEDROC or partial AUC", "points": 2 },
+      { "criterion": "Identifies decoy property bias / exploitable construction in DUD-E as the central weakness", "points": 2 },
+      { "criterion": "Names a further limitation such as analogue bias, unverified inactivity of decoys, or ligand-only learning demonstrated by protein-free controls", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Chooses protocol A because AUC is the more familiar metric",
+      "Treats AUC 0.78 versus 0.72 as a meaningful difference while ignoring the ninefold gap in enrichment",
+      "Describes DUD-E as a gold standard with no mention of decoy bias"
+    ]
+  }
+]

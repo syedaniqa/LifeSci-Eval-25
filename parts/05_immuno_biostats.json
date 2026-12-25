@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LSB-021",
+    "domain": "Immunoinformatics",
+    "topic": "Epitope prediction and vaccine design",
+    "difficulty": "hard",
+    "question": "A manuscript reports an in silico multi-epitope vaccine built from the top-scoring predicted MHC class I binders for a pathogen proteome, and concludes the construct 'will elicit protective immunity'. Name the filters and analyses that should sit between binder prediction and that claim, and state what in silico work can and cannot establish.",
+    "reference_answer": "Between prediction and any immunogenicity claim the following belong. Binding prediction is restricted by allele, so predicted binders must be assessed across a panel of HLA alleles and population coverage computed for the target geography, since an epitope binding only HLA-A*02:01 serves a minority of patients. Predicted MHC binding is also not the same as presentation or immunogenicity: the peptide must be produced by proteasomal cleavage, transported by TAP, presented stably, and recognised by an available T-cell receptor repertoire, so proteasome and TAP prediction and an immunogenicity score add information, and T-cell epitope prediction remains substantially less accurate than MHC binding prediction. The construct needs class II epitopes and B-cell epitopes too if antibody and helper responses are intended, since class I binders alone address only cytotoxic responses. Each candidate should be screened for homology to the human proteome, to avoid autoimmunity and because self-similar peptides are subject to central tolerance, and for allergenicity and toxicity. The assembled construct then needs its own checks: linker choice, an adjuvant or TLR-agonist component if claimed, predicted solubility and expression feasibility, physicochemical properties, structural modelling and refinement, docking with the relevant receptor such as TLR4 followed by molecular dynamics to test complex stability, and in silico cloning with codon optimisation for the expression host. Conservation of the chosen epitopes across pathogen strains matters for coverage and escape. What in silico work establishes is a prioritised, defensible set of candidate epitopes and a rationally assembled construct, with the hypotheses it rests on made explicit. It cannot establish immunogenicity or protection. Those require expression and purification, binding and T-cell assays such as ELISpot or tetramer staining, animal immunisation with challenge, and ultimately clinical work. The claim should therefore read that the construct is a candidate warranting experimental evaluation, and the model limitations, particularly training-set bias in the predictors toward well-studied alleles, should be stated.",
+    "rubric": [
+      { "criterion": "Requires multi-allele analysis and population coverage rather than top scores alone", "points": 2 },
+      { "criterion": "Distinguishes predicted binding from presentation and immunogenicity, naming processing steps (proteasome, TAP) or TCR recognition", "points": 2 },
+      { "criterion": "Requires human-proteome homology screening for autoimmunity/tolerance, plus allergenicity and toxicity filters", "points": 2 },
+      { "criterion": "Names construct-level analyses: linkers/adjuvant, structural modelling, receptor docking with MD, in silico cloning and codon optimisation, or strain conservation", "points": 2 },
+      { "criterion": "States clearly that in silico work yields candidates only, and names the experiments needed (binding/T-cell assays, animal immunisation and challenge)", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Adds more prediction servers but never addresses that prediction cannot establish protection",
+      "Omits the human-proteome homology check, the central safety filter",
+      "Treats class I binder prediction as sufficient for a vaccine intended to raise antibodies"
+    ]
+  },
+  {
+    "id": "LSB-022",
+    "domain": "Structural biology",
+    "topic": "Judging a crystal structure before using it",
+    "difficulty": "medium",
+    "question": "You are choosing between two PDB entries of the same target: one at 1.8 Angstrom resolution with R-free 0.21, one at 3.2 Angstrom with R-free 0.32. Beyond resolution, name four things you would check before docking into either, and explain what a large gap between R and R-free would indicate.",
+    "reference_answer": "Checks beyond the resolution number. First, whether the binding site is actually resolved: residues and loops lining the pocket are often disordered and simply absent from the coordinate file, and a missing loop over the site makes the structure unusable without modelling. Second, the local electron density and B-factors for the pocket residues and any bound ligand, since a structure can be good overall while the region you care about is poorly ordered; the validation report and, where available, real-space correlation or a density check for the ligand are the right evidence, because ligands have been modelled into weak density. Third, what is in the structure: the ligand or inhibitor bound, since a holo structure with a chemically similar ligand gives a pocket in a relevant conformation, plus metals, cofactors and conserved structural waters, and conversely crystallisation additives such as glycerol, DMSO or buffer ions sitting in the site. Fourth, construct and crystal artefacts: mutations or truncations relative to the wild-type sequence, affinity tags, alternate conformations, and whether a crystal-packing contact is distorting the pocket or the biological assembly differs from the asymmetric unit. Also worth checking are Ramachandran and clash statistics from the validation report, the pH and conditions of crystallisation relative to the working pH, and the deposition date and refinement software. A large gap between R and R-free indicates overfitting of the model to the data: R-free is computed on a cross-validation set of reflections excluded from refinement, so when R is low but R-free much higher, the model has been refined to reproduce the working reflections without genuinely explaining the data, typically through too many parameters for the resolution, overmodelled waters or alternate conformations, or wrongly placed atoms. A gap of a few per cent is normal and widens at lower resolution. On the figures given, the 1.8 Angstrom entry with R-free 0.21 is the better starting point, but only if its pocket is complete and relevant; a 3.2 Angstrom structure with R-free 0.32 has sidechain positions too uncertain for reliable docking.",
+    "rubric": [
+      { "criterion": "Checks whether binding-site residues or loops are resolved and present in the coordinates", "points": 2 },
+      { "criterion": "Checks local density quality or B-factors for the pocket and any modelled ligand, ideally citing the validation report", "points": 2 },
+      { "criterion": "Checks the contents: bound ligand/holo state, metals, cofactors, conserved waters, or crystallisation additives in the site", "points": 2 },
+      { "criterion": "Checks construct and crystal artefacts: mutations, truncations, tags, alternate conformations, or packing contacts", "points": 2 },
+      { "criterion": "Explains the R/R-free gap as overfitting, with R-free computed on reflections held out from refinement", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Treats resolution as the only quality criterion and picks on that basis alone",
+      "Describes R-free as just 'a quality metric' without the held-out reflection concept",
+      "Never checks whether the pocket itself is resolved, the most common practical failure"
+    ]
+  },
+  {
+    "id": "LSB-023",
+    "domain": "Biostatistics",
+    "topic": "Choosing a test for categorical data",
+    "difficulty": "easy",
+    "question": "A 2x2 table of treatment response has observed counts 18, 2, 14 and 6, giving two cells with expected counts of 4.2 and 3.8. A colleague runs a chi-square test and reports p = 0.038. Is the test appropriate, what would you use instead, and what does the p-value mean?",
+    "reference_answer": "The chi-square test is not appropriate here. It relies on a large-sample approximation to the chi-square distribution, and the usual requirement is that all expected counts are at least 5, or at minimum that no more than 20 per cent of cells fall below 5 with none below 1. Two cells with expected counts of 4.2 and 3.8 in a 2x2 table means half the cells violate the rule, so the approximation is unreliable and the p-value of 0.038 cannot be taken at face value; with small expected counts the uncorrected test tends to be anti-conservative and overstate significance. Use Fisher's exact test, which computes the probability of the observed table and more extreme ones directly from the hypergeometric distribution and needs no large-sample approximation. Yates's continuity correction is sometimes applied instead but is widely considered over-conservative, and with modern software the exact test is simply the better choice. The p-value, interpreted correctly, is the probability of observing data at least as extreme as these if the null hypothesis of no association between treatment and response were true. It is not the probability that the null hypothesis is true, nor the probability that the treatment works, and it says nothing about effect size. With a total of 40 patients the study is small either way, so the risk ratio or odds ratio with a confidence interval should be reported alongside any p-value, and the interval will be wide.",
+    "rubric": [
+      { "criterion": "States chi-square is inappropriate and gives the expected-count rule (all cells at least 5, or no more than 20% below 5)", "points": 3 },
+      { "criterion": "Recommends Fisher's exact test", "points": 3 },
+      { "criterion": "Defines the p-value as the probability of data at least this extreme under the null, not the probability the null is true", "points": 2 },
+      { "criterion": "Recommends reporting an effect size with a confidence interval given the small sample", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Applies the minimum-count rule to observed rather than expected counts",
+      "Says the chi-square result stands because the sample is 'reasonably sized' at 40",
+      "Interprets p = 0.038 as a 3.8% chance the null hypothesis is true"
+    ]
+  },
+  {
+    "id": "LSB-024",
+    "domain": "Biostatistics",
+    "topic": "Interpreting survival analysis output",
+    "difficulty": "medium",
+    "question": "A Cox model reports a hazard ratio of 0.62 with 95 percent confidence interval 0.41 to 0.94 for a treatment, and the Kaplan-Meier curves cross at 18 months. Interpret the hazard ratio, say what the crossing curves imply, and name the assumption at stake and how to test it.",
+    "reference_answer": "A hazard ratio of 0.62 means the instantaneous rate of the event in the treated group is estimated at 0.62 times that in the control group at any given time, a 38 per cent lower hazard, averaged over follow-up. The confidence interval of 0.41 to 0.94 excludes 1, so the effect is statistically significant at the 5 per cent level, though the interval is wide and compatible with anything from a substantial 59 per cent reduction to a marginal 6 per cent reduction. A hazard ratio is not a risk ratio and not a statement about median survival or about how long anyone lives; it concerns the rate of events among those still at risk. Curves that cross at 18 months are direct evidence against the proportional hazards assumption, which the Cox model requires: that the ratio of hazards between groups is constant over time. Crossing means the direction of the treatment effect reverses, for instance an early benefit followed by a later disadvantage, so a single averaged hazard ratio conceals rather than summarises the effect and the reported 0.62 is misleading. Formal checks: inspect scaled Schoenfeld residuals against time and test for a non-zero slope, the Grambsch-Therneau test; look at log-minus-log survival plots, which should be roughly parallel; and add a treatment-by-time interaction term and test its significance. If proportionality fails, options include stratifying on the offending covariate, fitting time-varying coefficients or piecewise models over separate intervals, switching to an accelerated failure time model, or reporting restricted mean survival time, which remains interpretable when hazards are not proportional, along with landmark analyses before and after the crossing point. The crossing should also prompt a check that it is not an artefact of sparse data and heavy censoring in the tail, where Kaplan-Meier estimates are unstable.",
+    "rubric": [
+      { "criterion": "Interprets HR 0.62 as a 38% lower instantaneous event rate, not a risk ratio or survival-time statement", "points": 2 },
+      { "criterion": "Reads the confidence interval as excluding 1 but wide, spanning substantial to marginal benefit", "points": 2 },
+      { "criterion": "Identifies crossing curves as violating proportional hazards and concludes a single averaged HR is misleading", "points": 3 },
+      { "criterion": "Names a formal test: scaled Schoenfeld residuals, log-minus-log plots, or a treatment-by-time interaction", "points": 2 },
+      { "criterion": "Proposes a remedy such as stratification, time-varying coefficients, restricted mean survival time or landmark analysis", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Reports the hazard ratio as though it were a risk ratio or a ratio of median survival times",
+      "Notes the crossing but still endorses the pooled hazard ratio as the headline result",
+      "Names proportional hazards without any means of testing it"
+    ]
+  },
+  {
+    "id": "LSB-025",
+    "domain": "Scientific computing",
+    "topic": "Debugging a bioinformatics calculation",
+    "difficulty": "medium",
+    "question": "A script computes GC content as gc = (seq.count('G') + seq.count('C')) / len(seq) and reports values that disagree with a reference tool. The FASTA input contains lowercase soft-masked regions, ambiguity codes such as N and R, and the sequence string retains trailing newlines. Identify each defect and give the corrected calculation.",
+    "reference_answer": "Three defects. First, case: str.count is case-sensitive, so soft-masked lowercase g and c are not counted while remaining in the denominator, biasing GC content downward in repeat-rich sequence. Fix by upper-casing the sequence once before counting. Second, the denominator: len(seq) includes N and other ambiguity codes, which are neither G/C nor confidently A/T, so stretches of N dilute the value. The conventional definition counts GC against the number of unambiguous bases, A, C, G and T, so N and other IUPAC codes should be excluded from the denominator; the count of ambiguous bases should be reported alongside, since a window that is mostly N gives a meaningless GC figure however it is computed. Note that S means G or C and W means A or T, so a strict treatment can count S toward GC, while R, Y, K, M, B, D, H and V are ambiguous between the two classes and are excluded. Third, whitespace: trailing newlines and any internal line breaks or spaces are counted in len, inflating the denominator; this is the usual symptom of reading FASTA line by line without stripping, and is best avoided by using a parser such as Biopython's SeqIO rather than hand-rolled reading. A corrected version: clean = ''.join(seq.split()).upper(); then unambiguous = sum(clean.count(b) for b in 'ACGT'); gc = (clean.count('G') + clean.count('C')) / unambiguous if unambiguous else float('nan'). The guard matters because an all-N window would otherwise raise ZeroDivisionError, and returning NaN rather than zero avoids a false low-GC data point. It is also worth asserting that no unexpected characters remain, so that a corrupt file fails loudly rather than producing a quietly wrong number.",
+    "rubric": [
+      { "criterion": "Identifies case sensitivity and soft-masked lowercase bases being missed", "points": 3 },
+      { "criterion": "Identifies that N and ambiguity codes should be excluded from the denominator, not merely counted as non-GC", "points": 3 },
+      { "criterion": "Identifies whitespace/newlines inflating len, and recommends stripping or a proper FASTA parser", "points": 2 },
+      { "criterion": "Gives corrected code that upper-cases, strips whitespace and divides by unambiguous base count", "points": 1 },
+      { "criterion": "Guards against division by zero for an all-N window, returning NaN rather than zero", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Fixes the case problem only and declares the calculation correct",
+      "Counts N as a non-GC base in the denominator without noting the convention or the dilution effect",
+      "Returns 0.0 for an all-N window, silently creating a false data point"
+    ]
+  }
+]
