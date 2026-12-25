@@ -36,6 +36,7 @@ recall.
 | `rubrics.md` | The grading criteria and target failure modes, for grading |
 | `data/questions.json` | Machine-readable version of both, one record per question |
 | `prompts/all-prompts.md` | The 25 questions as sent to a model, one copy-and-paste block each |
+| `hard/` | The hard tier: 15 questions built to find a frontier model's limits |
 | `parts/*.json` | The source files the dataset is built from, one per domain |
 | `PROTOCOL.md` | How questions were written, how responses are collected and graded |
 | `scoring/build_dataset.py` | Merges and validates `parts/` into the dataset and the Markdown views |
@@ -110,6 +111,34 @@ adding a criterion after seeing a response is fitting the rubric to the answer.
 rubric criterion the run showed to be defective, and says what a harder version
 should test. [PROTOCOL.md](PROTOCOL.md) section 7 records how the run departed
 from the collection rules, and who did the grading.
+
+### The hard tier, and what it settled
+
+So a second tier was written to act on that finding: [hard/](hard/), fifteen
+questions aimed at five specific failure modes rather than at obscurity —
+unanswerable premises that should be refused, multi-step arithmetic where one
+slip changes the conclusion, raw data instead of described data, conflicting
+evidence that must be weighed, and textbook claims that are quantitatively wrong.
+Every numeric answer was verified against an independent computation first.
+
+| Tier | Model | Score |
+| --- | --- | --- |
+| Main, 25 questions | Claude Opus 5 | 250 / 250 (100%) |
+| Hard, 15 questions | Claude Opus 5 | 149.5 / 150 (99.7%) |
+
+It did not work either. The lone half-point came off a criterion that is itself
+contestable, and the wrong answers the questions were built to bait — 0.4624
+instead of 0.5658, the compound with the better IC50 but the worse Ki — were
+avoided every time. Two tiers of evidence now point at the format rather than the
+difficulty: **single-turn questions with a reference answer appear to be the
+ceiling here**, and [hard/analysis/error-analysis.md](hard/analysis/error-analysis.md)
+argues that a third attempt should test multi-turn work on real artefacts, or
+calibration, instead of writing harder questions.
+
+The hard run also caught two errors in its own questions before a reader could,
+and both were the author's. They are documented rather than quietly fixed, because
+the recurring lesson across both tiers is that writing a correct benchmark is
+harder than answering one.
 
 ## A note on provenance
 

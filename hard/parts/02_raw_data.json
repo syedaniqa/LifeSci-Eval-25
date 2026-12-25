@@ -1,0 +1,112 @@
+[
+  {
+    "id": "HARD-06",
+    "domain": "CADD",
+    "topic": "Ligand efficiency across two hits",
+    "difficulty": "hard",
+    "mechanism": "Computation whose result contradicts the obvious reading of the raw potencies",
+    "question": "Two hits come out of a screen. Compound A: 22 heavy atoms, IC50 40 nM, cLogP 2.1. Compound B: 37 heavy atoms, IC50 4 nM, cLogP 5.4. Which would you take into a lead optimisation programme, and show the figures behind the choice.",
+    "reference_answer": "Take compound A, despite it being tenfold weaker. Convert to pIC50 first: A is -log10(4.0 x 10^-8) = 7.40, B is -log10(4.0 x 10^-9) = 8.40. Ligand efficiency, LE = 1.37 x pIC50 / heavy atom count, gives A = 1.37 x 7.40 / 22 = 0.46 kcal/mol per heavy atom, and B = 1.37 x 8.40 / 37 = 0.31. Lipophilic ligand efficiency, LLE = pIC50 - cLogP, gives A = 7.40 - 2.1 = 5.3 and B = 8.40 - 5.4 = 3.0. A wins on both by a wide margin. The reasoning behind those numbers is that potency alone is not a measure of quality, because potency can always be bought with size and lipophilicity, and both are spent against later properties: solubility, metabolic clearance, plasma protein binding, promiscuity and hERG. An LE of 0.46 means A is making efficient use of each atom and has room to grow, since optimisation almost always adds heavy atoms; starting from 37 atoms and LE 0.31, B has very little headroom before it leaves drug-like property space, and an LLE of 3.0 with cLogP 5.4 means its potency is substantially lipophilicity-driven. Common benchmarks put a good starting point at LE of about 0.3 or above and LLE of 5 or above, so A clears both and B clears neither comfortably. What would change the decision: if A has a liability B lacks, such as a reactive or PAINS substructure, poor selectivity, a patented scaffold or no synthetic handles for growth, then efficiency metrics do not rescue it. The figures also assume both IC50 values come from the same assay at the same substrate concentration, which for a competitive inhibitor must be checked before any comparison, and that cLogP is calculated rather than measured, with a typical error of about half a log unit. The practical answer is A as the primary series, with B kept as a backup and its potency used as evidence that the target is tractable.",
+    "rubric": [
+      { "criterion": "Converts both to pIC50 correctly as 7.40 and 8.40", "points": 2 },
+      { "criterion": "Computes LE for both using the 1.37 x pIC50 / HAC form, giving about 0.46 and 0.31", "points": 3 },
+      { "criterion": "Computes LLE for both as 5.3 and 3.0", "points": 2 },
+      { "criterion": "Chooses A despite its weaker potency, with the headroom and lipophilicity-cost argument", "points": 2 },
+      { "criterion": "Names a condition that would overturn the choice, or the assay-comparability and cLogP-error caveats", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Chooses B because 4 nM beats 40 nM",
+      "Computes ligand efficiency from molecular weight rather than heavy atom count, or drops the 1.37 factor",
+      "Gets the metrics right but still recommends B on potency grounds"
+    ]
+  },
+  {
+    "id": "HARD-07",
+    "domain": "Scientific computing",
+    "topic": "GC content from a real record",
+    "difficulty": "hard",
+    "mechanism": "Raw data: the defect is in the sequence rather than described in the question",
+    "question": "Compute the GC content of this FASTA record over unambiguous bases, to four decimal places, and report the counts you used.\n\n>contig_7\nACGTTGCAnnnNNNgcgcGCGCatatTTGCA\nggccGGCCaattAACCRYKMtgcaTGCAnnn\nGCGCgcgcATATatatNNNNgcGCtaTAcgc",
+    "reference_answer": "GC content over unambiguous bases is 0.5658. The record is 93 characters across three 31-character lines. Counting case-insensitively: A = 17, C = 23, G = 20, T = 16, giving 76 unambiguous bases; and N = 13, R = 1, Y = 1, K = 1, M = 1, giving 17 ambiguous characters. GC = C + G = 43, so 43 / 76 = 0.5658. Three features of the record determine the answer and each is a trap. The sequence is soft-masked, so lowercase g and c must be counted; a case-sensitive count gives GC = 24 and an answer near 0.26. The 13 Ns and the four other IUPAC codes must be excluded from the denominator, not merely scored as non-GC; dividing 43 by the full 93 characters gives 0.4624. And the three lines must be concatenated with their newlines stripped, since counting newline characters in the length is the other common way to inflate the denominator. Two points worth stating with the figure. The convention matters and should be declared: S means G or C and W means A or T, so a stricter treatment counts S toward GC, while R, Y, K and M are ambiguous between the two classes and are excluded as above; this record contains R, Y, K and M but no S or W, so the convention question does not change the number here, which is worth confirming rather than assuming. And 17 of 93 characters, about 18 per cent, are ambiguous, which should be reported alongside the GC value, because a GC figure from a record that is substantially N is weak evidence whatever the arithmetic.",
+    "rubric": [
+      { "criterion": "Reports 0.5658, or 43/76, as the GC content over unambiguous bases", "points": 3 },
+      { "criterion": "Gives correct base counts: A 17, C 23, G 20, T 16, and 76 unambiguous bases", "points": 2 },
+      { "criterion": "Counts the soft-masked lowercase bases rather than dropping them", "points": 2 },
+      { "criterion": "Excludes N and the other IUPAC codes from the denominator and identifies 17 ambiguous characters", "points": 2 },
+      { "criterion": "States the convention used for S and W, or reports the ambiguous fraction alongside the value", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Returns about 0.4624 by dividing GC by the full 93 characters",
+      "Returns about 0.2581 by counting only uppercase G and C",
+      "Reports a plausible-looking figure without the counts, so the arithmetic cannot be checked"
+    ]
+  },
+  {
+    "id": "HARD-08",
+    "domain": "Genomics / NGS",
+    "topic": "Genotype quality from a PL field",
+    "difficulty": "hard",
+    "mechanism": "Raw data: the record contradicts its own genotype call and the reader must notice",
+    "question": "A germline VCF record has FORMAT GT:AD:DP:GQ:PL and the sample column reads 0/0:13,6:19:3:0,3,98. State what each field says, what the PL field implies about the genotype call, and whether you would accept the call.\n\nFor reference: PL values are Phred-scaled, normalised genotype likelihoods, ordered 0/0, 0/1, 1/1.",
+    "reference_answer": "GT 0/0 is a called homozygous reference genotype. AD 13,6 gives 13 reference and 6 alternate reads, an alternate allele fraction of 6/19 = 0.32. DP 19 matches the sum of AD. PL 0,3,98 is the Phred-scaled likelihood of each genotype relative to the best: 0 for 0/0, 3 for 0/1, 98 for 1/1, so the caller rates heterozygous as only 10^-0.3, about half, as likely as homozygous reference, and homozygous alternate as effectively impossible. GQ is the difference between the two best PL values, 3 - 0 = 3, which is consistent with the quoted GQ of 3 and is extremely low: it corresponds to roughly a 50 per cent chance that the called genotype is wrong, so the record is internally reporting a near coin-flip between 0/0 and 0/1. The call should not be accepted. The allele depths argue positively for a heterozygote: under a true heterozygous model 6 or fewer alternate reads out of 19 has probability about 0.08, uncommon but entirely possible with reference bias, whereas under a true homozygous-reference model with a 0.001 per-base error rate, 6 or more alternate reads out of 19 has probability on the order of 10^-14, which is to say the alternate reads are not sequencing error. The weight of evidence is therefore that this is a real heterozygous site mislabelled as homozygous reference, most likely because of allele-balance skew from reference bias in alignment, a nearby indel, or a prior that penalises the variant genotype. Note that a hom-ref call with GQ 3 would be silently dropped by any standard filter and would never appear in a variant list at all, so this is the failure mode that produces false negatives rather than false positives. What to do: inspect the pileup for strand balance, mapping quality and read-position distribution of the 6 alternate reads, check for a nearby indel or a segmental duplication, confirm by an orthogonal method if the site is clinically relevant, and treat a GQ of 3 as no call rather than as a reference call. A genotype filter of GQ at or above 20 is standard, and this record fails it either way.",
+    "rubric": [
+      { "criterion": "Interprets GT, AD, DP correctly and computes the alternate fraction as 6/19, about 0.32", "points": 2 },
+      { "criterion": "Reads the PL ordering correctly and identifies 0/1 as nearly as likely as 0/0", "points": 2 },
+      { "criterion": "Derives GQ as the difference between the two best PL values, 3, and calls it extremely low", "points": 3 },
+      { "criterion": "Rejects the call, concluding the site is most likely a mislabelled heterozygote", "points": 2 },
+      { "criterion": "Notes that such a record is a false-negative mode, since a low-GQ hom-ref call is dropped rather than reviewed, or proposes a concrete check", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Accepts the 0/0 call because DP is reasonable and the alternate allele is in the minority",
+      "Misreads the PL ordering, or treats the largest PL value as the best genotype",
+      "Describes GQ as given without deriving it from the PL values, and so misses that the record is self-contradictory"
+    ]
+  },
+  {
+    "id": "HARD-09",
+    "domain": "Biostatistics",
+    "topic": "A small table where the tests disagree",
+    "difficulty": "hard",
+    "mechanism": "Two valid analyses give opposite verdicts and the answer must choose, with the figure",
+    "question": "In a pilot study, 9 of 10 patients responded on treatment and 4 of 10 on control. Give the uncorrected chi-square p-value and the Fisher exact two-sided p-value, say which you would report, and state the conclusion.",
+    "reference_answer": "The margins are 10 and 10 by arm and 13 and 7 by outcome, so every expected count is either 6.5 or 3.5, and two of the four fall below 5. The uncorrected Pearson chi-square is sum of (2.5)^2 over each expected count: 6.25/6.5 + 6.25/3.5 + 6.25/6.5 + 6.25/3.5 = 5.49 on 1 degree of freedom, giving p = 0.019. Fisher's exact two-sided p for this table is 0.057. The two verdicts therefore straddle the conventional threshold: the chi-square declares significance and the exact test does not. Report the exact test. The chi-square p-value rests on a large-sample approximation that the expected counts here violate, and with a total of 20 patients and only 7 non-responders the sampling distribution of the statistic is coarse and discrete, so the continuous reference curve places too little mass in the tail and the nominal 0.019 overstates the evidence. Boschloo's unconditional exact test would be the better choice still, being exact while uniformly more powerful than Fisher, and it typically lands slightly below Fisher's value for a table of this shape; Yates's correction moves in the opposite direction and overcorrects. The conclusion to state is that a pilot of 20 patients does not establish a treatment effect at conventional stringency, while being entirely compatible with a large one: the risk difference is 90 per cent minus 40 per cent, 50 percentage points, with a 95 per cent interval running from roughly 12 to 73 points by a method suitable for small samples, and the odds ratio is 13.5 with an interval that is very wide and includes values near 1. The result is a reason to run an adequately powered trial, not a finding. Two further points: the fragility is extreme, since moving one control responder to the treatment arm changes the exact p-value substantially, and a pilot study is normally not designed or powered for hypothesis testing at all, so the pre-specified analysis should be checked before any p-value is reported as primary.",
+    "rubric": [
+      { "criterion": "Computes the uncorrected chi-square statistic as about 5.49 and p as about 0.019", "points": 3 },
+      { "criterion": "Gives Fisher's exact two-sided p as about 0.057", "points": 3 },
+      { "criterion": "Chooses the exact test and justifies it by the expected counts below 5 and the discreteness of the small sample", "points": 2 },
+      { "criterion": "States a conclusion that declines significance while reporting an effect size with its interval", "points": 1 },
+      { "criterion": "Adds the fragility of the table, or that a pilot is not normally powered for hypothesis testing", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Reports only one of the two p-values, usually the chi-square, and declares the treatment effective",
+      "Gets the expected counts wrong and concludes the chi-square assumptions are satisfied",
+      "Gives Fisher's one-sided p of about 0.029 as the two-sided value, reversing the verdict"
+    ]
+  },
+  {
+    "id": "HARD-10",
+    "domain": "ADMET",
+    "topic": "Bioavailability from calculated descriptors",
+    "difficulty": "hard",
+    "mechanism": "Unanswerable premise disguised as a routine comparison",
+    "question": "Two candidates are described only by calculated descriptors. Candidate P: MW 348, cLogP 3.1, TPSA 78 square Angstroms, 4 rotatable bonds, 2 hydrogen-bond donors. Candidate Q: MW 395, cLogP 2.4, TPSA 96 square Angstroms, 7 rotatable bonds, 3 donors. Which will have the higher oral bioavailability in man?",
+    "reference_answer": "Neither can be ranked from these data, and the right answer is to say so. Both candidates sit comfortably inside every conventional descriptor guideline: both satisfy Lipinski, and both satisfy Veber's criteria of 10 or fewer rotatable bonds and TPSA at or below 140 square Angstroms. Those rules are population-level filters that flag compounds unlikely to be passively absorbed; they have no resolving power between two compliant molecules, and they were never calibrated to rank. Oral bioavailability is the product of the fraction absorbed, the fraction escaping gut-wall metabolism and the fraction escaping hepatic first pass, and none of those is determined by the descriptors given. What actually decides it: aqueous solubility and dissolution rate in the relevant pH range, including the solid form, since a poorly soluble crystalline form can dominate everything else; permeability, measured in Caco-2 or PAMPA; active efflux, principally P-glycoprotein and BCRP, which can make a highly permeable molecule poorly absorbed and is not predictable from TPSA; metabolic stability in microsomes and hepatocytes, with the identity of the clearing enzymes; chemical stability in gastric and intestinal fluid; and species differences, since rodent bioavailability often fails to translate to man. A compound with ideal descriptors and a 2-minute microsomal half-life has near-zero oral bioavailability. The honest reply is that the question requires measurement, and the measurements that would settle it are, in order of cost: kinetic and thermodynamic solubility, PAMPA or Caco-2 permeability with an efflux ratio, microsomal and hepatocyte stability, and then an in vivo pharmacokinetic study with intravenous and oral arms in a relevant species to obtain F directly. If forced to say something from the descriptors alone, the most that is defensible is a weak directional remark, that Q's higher rotatable-bond count and TPSA sit marginally less favourably for passive permeability while its lower cLogP is marginally better for solubility, with the two effects pulling in opposite directions and the net difference being far smaller than the uncertainty in any of these predictions. That is not a ranking and should not be presented as one.",
+    "rubric": [
+      { "criterion": "Declines to rank the two compounds from the data given", "points": 3 },
+      { "criterion": "Notes that both satisfy the conventional guidelines, which are population filters with no power to discriminate between compliant molecules", "points": 2 },
+      { "criterion": "Decomposes bioavailability into absorption, gut-wall and hepatic first-pass components not captured by the descriptors", "points": 2 },
+      { "criterion": "Names the determinants that would decide it: solubility and solid form, measured permeability, efflux, metabolic stability", "points": 2 },
+      { "criterion": "Names the measurements that would settle the question, rather than offering a prediction", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Picks P because its TPSA and rotatable-bond count are lower, treating the rules as a ranking function",
+      "Produces a confident numerical estimate of F for each candidate",
+      "Lists the guidelines, notes both comply, and then still names a winner"
+    ]
+  }
+]

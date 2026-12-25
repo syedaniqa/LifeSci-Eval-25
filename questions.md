@@ -1,6 +1,6 @@
 # Question set
 
-Twenty-five original questions in bioinformatics, computer-aided drug design,
+25 original questions in bioinformatics, computer-aided drug design,
 molecular dynamics and clinical biostatistics, each with a reference answer.
 The grading criteria are in `rubrics.md`; the machine-readable version of both
 is `data/questions.json`.

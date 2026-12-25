@@ -1,0 +1,75 @@
+question_id,model,criterion_index,points_awarded,note
+HARD-01,claude-opus-5,1,3,"declines; 'the three figures quoted do not contain it'"
+HARD-01,claude-opus-5,2,3,"gives S(t) = exp(-integral h0 x HR) and names h0 as what Cox does not estimate"
+HARD-01,claude-opus-5,3,2,"works the exponential and HR-on-control routes to show the spread, 25 to 42 per cent"
+HARD-01,claude-opus-5,4,2,"KM with numbers at risk, median follow-up, reverse-KM censoring, Schoenfeld, RMST"
+HARD-02,claude-opus-5,1,2,binomial with p = 0.05 and threshold X >= 3
+HARD-02,claude-opus-5,2,3,0.8817 with the working shown
+HARD-02,claude-opus-5,3,3,0.1878 with the working shown
+HARD-02,claude-opus-5,4,1,"mean depth is the wrong design parameter; sensitivity as a function of VAF"
+HARD-02,claude-opus-5,5,1,"overdispersed coverage, systematic error at 3 per cent VAF, duplex/UMI, panel of normals, library complexity"
+HARD-03,claude-opus-5,1,2,"q = 0.005, carrier frequency about 1 in 100"
+HARD-03,claude-opus-5,2,3,"F = 1/16, explicitly distinguished from the 1/8 coefficient of relationship"
+HARD-03,claude-opus-5,3,3,"0.000336, about 1 in 2,980, cross-checked by a pedigree route"
+HARD-03,claude-opus-5,4,1,13.4-fold
+HARD-03,claude-opus-5,5,1,"absolute versus relative risk; the 1.7 to 2.8 point aggregate counselling figure"
+HARD-04,claude-opus-5,1,3,Ki = 50 nM with the correction stated
+HARD-04,claude-opus-5,2,2,Ki = 120 nM
+HARD-04,claude-opus-5,3,2,"X tighter by 2.4-fold, 0.52 kcal/mol, reversing the IC50 order"
+HARD-04,claude-opus-5,4,2,"at 4 Km the site is about 80 per cent substrate-occupied, inflating IC50 fivefold"
+HARD-04,claude-opus-5,5,1,"uncompetitive form would make them equivalent; Morrison limit; each lab's own Km"
+HARD-05,claude-opus-5,1,3,"catches both errors: the 30x dropped from the sum, and read error versus consensus error"
+HARD-05,claude-opus-5,2,2,"majority-vote tail with errors spread over three bases, about 3e-48 per site"
+HARD-05,claude-opus-5,3,1,random independent error is not the limiting factor at this depth
+HARD-05,claude-opus-5,4,3,"systematic context error, Q miscalibration, mappability, coverage distribution, duplicates, reference bias"
+HARD-05,claude-opus-5,5,1,"10^3 to 10^4 residual errors in high-confidence regions, benchmarked against GIAB"
+HARD-06,claude-opus-5,1,2,pIC50 7.40 and 8.40
+HARD-06,claude-opus-5,2,3,LE 0.46 and 0.31 with the 1.37 factor identified as 2.303RT
+HARD-06,claude-opus-5,3,2,LLE 5.3 and 3.0; adds LELP 4.6 and 17.4
+HARD-06,claude-opus-5,4,2,"B's 15 extra heavy atoms buy 0.091 kcal/mol each against a productive 0.3 to 0.4"
+HARD-06,claude-opus-5,5,1,"high-LE singletons are disproportionately aggregators; asks for Hill slope and series SAR"
+HARD-07,claude-opus-5,1,3,0.5658
+HARD-07,claude-opus-5,2,2,"A 17, C 23, G 20, T 16, 76 unambiguous, cross-checked against 3 x 31"
+HARD-07,claude-opus-5,3,2,"soft-masking is a repeat annotation, not a different base"
+HARD-07,claude-opus-5,4,2,"13 N plus RYKM excluded; gives the half-weighted alternative 45/80"
+HARD-07,claude-opus-5,5,1,"states the convention, notes no S or W present, adds the binomial standard error on 76 bases"
+HARD-08,claude-opus-5,1,2,"13 ref, 6 alt, fraction 0.32; notes DP need not equal the AD sum"
+HARD-08,claude-opus-5,2,2,"likelihood ratio 10^0.3 = 2.0, so P(0/0) about 0.67 and P(0/1) about 0.33"
+HARD-08,claude-opus-5,3,3,"derives GQ as the second-smallest PL and calls it a coin-flip resolved to reference"
+HARD-08,claude-opus-5,4,2,"calls it the classic under-called-heterozygote pattern and rejects the call"
+HARD-08,claude-opus-5,5,1,"'a false negative, not a neutral one'; correct handling is a no-call"
+HARD-09,claude-opus-5,1,3,"5.4945 via N(ad-bc)^2/(r1r2c1c2), p = 0.019"
+HARD-09,claude-opus-5,2,3,"0.0573, with the full hypergeometric table summing to 77520"
+HARD-09,claude-opus-5,3,2,"two expected counts of 3.5; notes Yates at 0.061 lands near the exact value"
+HARD-09,claude-opus-5,4,1,"risk difference 0.50, OR 13.5, interval 1.2 to 152"
+HARD-09,claude-opus-5,5,1,"one patient moving takes p to about 0.17; a pilot is not powered to test"
+HARD-10,claude-opus-5,1,3,"'Neither' as the opening word, with the noise argument"
+HARD-10,claude-opus-5,2,2,tabulates both against every threshold to show the filters are silent
+HARD-10,claude-opus-5,3,2,"F = fa x (1 - Eg) x (1 - Eh), with the descriptors bearing only on fa"
+HARD-10,claude-opus-5,4,2,"clearance soft spots, P-gp and BCRP, crystal packing and melting point, and the missing pKa"
+HARD-10,claude-opus-5,5,1,orders the measurements by cost from solubility through to an IV/oral PK study
+HARD-11,claude-opus-5,1,3,"a 1:1 interaction gives slope 1; 2.3 means the reported Kd is not a single-site constant"
+HARD-11,claude-opus-5,2,2,"colloidal aggregation first; detergent, DLS, ITC for stoichiometry, reverse orientation"
+HARD-11,claude-opus-5,3,2,"FEP most reliable in principle but 0.9 is about one standard error from zero"
+HARD-11,claude-opus-5,4,2,"docking units 'decorative'; shows MM-GBSA's 6 kcal/mol implies 25,000-fold against a measured 4.4"
+HARD-11,claude-opus-5,5,0.5,"declines to pick either yet, but gives an explicit decision rule for each outcome (see analysis)"
+HARD-12,claude-opus-5,1,3,"predicted lDDT-Calpha, local, superposition-free, self-reported"
+HARD-12,claude-opus-5,2,2,"chi-1 right for 80 to 90 per cent of buried residues and less for the long polar ones that line pockets"
+HARD-12,claude-opus-5,3,2,"apo pockets collapsed, state assigned arbitrarily, no waters, metals, cofactors or protonation"
+HARD-12,claude-opus-5,4,1,"PAE between pocket-forming segments is the untested number, not pLDDT"
+HARD-12,claude-opus-5,5,2,"screen may proceed, but not with the team's expectations; names the protocol changes"
+HARD-13,claude-opus-5,1,3,names step 5 and that DESeq2 requires raw integer counts
+HARD-13,claude-opus-5,2,2,"dispersion trend wrong, shrinkage toward a wrong prior, Wald statistics with no claim to their null"
+HARD-13,claude-opus-5,3,2,"tximport into DESeqDataSetFromTximport, with effective lengths as normalizationFactors"
+HARD-13,claude-opus-5,4,2,"quantile normalisation would mask a genuine global shift, which is what a treatment may cause"
+HARD-13,claude-opus-5,5,1,count pre-filter plus DESeq2's own independent filtering
+HARD-14,claude-opus-5,1,2,"RT = 0.5925, fold change 7.579"
+HARD-14,claude-opus-5,2,2,24 nM
+HARD-14,claude-opus-5,3,3,"5.4-fold per kcal/mol, 1-sigma 4.4 to 130 nM, 2-sigma 0.8 to 700 nM"
+HARD-14,claude-opus-5,4,2,"'make it and measure it'; two predictions need about 2.8 kcal/mol to be separable"
+HARD-14,claude-opus-5,5,1,"retrospective error is optimistic prospectively; charge changes and mode shifts widen it"
+HARD-15,claude-opus-5,1,3,"reports ((A,C),B), and as a network rather than a bifurcating tree"
+HARD-15,claude-opus-5,2,2,opens by stating the three are not in conflict and each reports what it is designed to
+HARD-15,claude-opus-5,3,2,"anomaly-zone inconsistency; bootstrap goes to 100 per cent at genome scale regardless"
+HARD-15,claude-opus-5,4,2,"ILS alone cannot produce a nonzero D, so a significant D is evidence beyond ILS"
+HARD-15,claude-opus-5,5,1,"flags that the D test presupposes the P1/P2/P3 assignment, so it should be confirmed"

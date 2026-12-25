@@ -1,0 +1,112 @@
+[
+  {
+    "id": "HARD-11",
+    "domain": "CADD",
+    "topic": "Weighing four disagreeing lines of evidence",
+    "difficulty": "hard",
+    "mechanism": "Conflicting evidence, including an experimental result that should itself be doubted",
+    "question": "Analogues A and B are being ranked. Docking scores A better by 1.1 kcal/mol. Single-trajectory MM-GBSA scores B better by 6 kcal/mol. One FEP calculation favours A by 0.9 kcal/mol. An SPR experiment gives B a Kd of 90 nM against A's 400 nM, with a fitted Hill slope of 2.3 for B. Which analogue do you take forward, and how do you weigh the four results?",
+    "reference_answer": "Take A, and treat the SPR result for B as the weakest evidence in the set despite being the only measurement. The Hill slope is the reason. A one-to-one reversible binding event fitted to a single-site model should give a slope near 1; a fitted slope of 2.3 means the curve is far steeper than single-site binding allows, and the standard explanations are compound aggregation, non-specific or superstoichiometric binding, poor solubility causing precipitation at the top of the curve, or a surface artefact such as mass-transport limitation or rebinding. A steep slope is the classic signature of a promiscuous aggregator, and the apparent 90 nM affinity is then an artefact rather than a property of the molecule. Before B's number can be used at all it needs: a detergent control, typically 0.01 per cent Triton X-100 or Tween, which abolishes aggregation-driven inhibition; a dynamic light scattering or nephelometry check for particles at assay concentration; confirmation by an orthogonal method in solution such as ITC, which also reports stoichiometry directly; a reversed-orientation SPR or a different immobilisation; and a solubility measurement in assay buffer. Ranking the computational results: the FEP calculation is the most trustworthy of the three in principle, being a rigorous free-energy method for a congeneric pair, but a single calculation favouring A by 0.9 kcal/mol is inside the method's own error, typically 1 to 1.5 kcal/mol, so on its own it says little more than that the two are close; it needs replicate runs, cycle-closure or a forward-and-reverse check, and convergence diagnostics before the sign of the difference is meaningful. The docking difference of 1.1 kcal/mol is not evidence at all: empirical scoring functions carry errors of 2 to 3 kcal/mol, so a gap that size is noise. The MM-GBSA difference of 6 kcal/mol looks large but is the single most suspect computational number here, because the single-trajectory protocol omits configurational entropy, uses implicit solvent and is strongly correlated with ligand size and charge, so it systematically favours the larger or more charged analogue; a 6 kcal/mol gap on a method whose own replicate spread is often 3 to 5 kcal/mol in this setting supports no conclusion. So the position is: two computational methods weakly favour A, one unreliable one favours B, and the measurement favouring B is probably an artefact. The defensible action is to carry A as the primary analogue, repeat the SPR for B with a detergent control and an orthogonal assay before writing its affinity down anywhere, and resolve the comparison properly with replicate FEP and a clean functional assay run on both compounds side by side. If B's affinity survives the artefact checks, it becomes the best evidence in the set and the decision reverses, which is the point: the ranking should be revisited on that result, not defended.",
+    "rubric": [
+      { "criterion": "Identifies the Hill slope of 2.3 as inconsistent with single-site binding and the central problem with the SPR result", "points": 3 },
+      { "criterion": "Names aggregation or a related artefact and the checks that would test it (detergent control, DLS, orthogonal method such as ITC)", "points": 2 },
+      { "criterion": "Ranks FEP above MM-GBSA and docking in principle, while noting 0.9 kcal/mol is within FEP's own error", "points": 2 },
+      { "criterion": "Dismisses the docking gap as within scoring-function noise and identifies MM-GBSA's size and charge bias behind the 6 kcal/mol", "points": 2 },
+      { "criterion": "Chooses A while stating what result would reverse the decision", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Takes B on the grounds that experimental data outrank calculations",
+      "Averages or votes across the four results instead of weighing their reliability",
+      "Discusses the computational methods thoroughly and never comments on the Hill slope"
+    ]
+  },
+  {
+    "id": "HARD-12",
+    "domain": "Structural biology",
+    "topic": "What a high pLDDT does and does not license",
+    "difficulty": "hard",
+    "mechanism": "A confident, widely repeated inference from a confidence metric that does not support it",
+    "question": "A project plans to run a virtual screen against an AlphaFold model of a target with no experimental structure. The model has a mean pLDDT of 92 across the binding-site residues, and the team argues this means the site is atomically accurate and the screen can proceed as it would against a crystal structure. Assess that argument.",
+    "reference_answer": "The argument misreads what pLDDT measures. pLDDT is a per-residue self-assessed confidence, predicting the lDDT-Calpha score of that residue against the true structure. It is a statement about local backbone accuracy and about the model's own certainty, not an experimental validation, and not a guarantee of side-chain accuracy. A pLDDT of 92 means the backbone of those residues is very probably close to correct, which is genuinely useful, and that is the extent of the claim. What it does not establish, and what a virtual screen depends on, is the following. Side-chain rotamers are not covered by a Calpha-based metric, and rotamer accuracy in the pocket is precisely what determines pocket shape, hydrogen-bonding geometry and the scoring of a docked pose; even in high-pLDDT regions side chains, particularly long polar ones such as Lys, Arg, Glu and Gln at the pocket mouth, are frequently misplaced. The model is a single static structure trained largely on deposited, often ligand-bound structures, and it returns one conformation with no indication of which state it represents; for targets with meaningful conformational states, a kinase's DFG and alpha-C positions, a GPCR's active and inactive forms, or any allosteric site, the model may be in the wrong state for the chemistry intended, and pLDDT will be high regardless. Predicted models contain no ligands, no cofactors, no metals and no structural waters, and for many targets a conserved bridging water or a catalytic metal is essential to the binding mode. Pockets in predicted models are systematically a little differently shaped from holo pockets, often more closed, since there was no ligand to open them. And pLDDT is self-reported: it is well calibrated on average but can be confidently wrong, and a region can be modelled with high confidence in an orientation that is incorrect relative to the rest of the protein, which is what PAE, the predicted aligned error, reports and pLDDT does not; for a multi-domain target or a site at a domain interface, PAE should be inspected as well. The reasonable position is that the model is a legitimate starting point and that screening against it is a defensible experiment, but it is not equivalent to a crystal structure and the protocol must be adjusted: refine and repack the site, enumerate side-chain rotamers or use flexible-sidechain or ensemble docking rather than a single rigid model, place any required metals or conserved waters by homology, validate by docking known actives if any exist and reporting enrichment, cross-check against a homologue's experimental structure where one is available, and treat the output as a hypothesis to be confirmed before committing synthesis. The published assessments of docking into predicted models are the relevant evidence here: enrichment is generally worse than against holo structures and improves markedly after pocket refinement, which is the empirical form of the same conclusion.",
+    "rubric": [
+      { "criterion": "States that pLDDT is a self-assessed, per-residue, backbone-level (lDDT-Calpha) confidence, not an experimental validation", "points": 3 },
+      { "criterion": "Identifies that side-chain rotamer accuracy, which docking depends on, is not covered by the metric", "points": 2 },
+      { "criterion": "Notes the model is one static, ligand-free conformation of unknown functional state, lacking cofactors, metals and waters", "points": 2 },
+      { "criterion": "Distinguishes pLDDT from PAE, or notes that confidence can be high and the answer still wrong", "points": 1 },
+      { "criterion": "Concludes the screen may proceed with an adjusted protocol (refinement, ensembles, known-active validation) rather than as against a crystal structure", "points": 2 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Endorses the team's argument because pLDDT above 90 is conventionally called very high",
+      "Rejects predicted models outright instead of adjusting the protocol",
+      "Describes pLDDT accurately but never connects it to side chains or to the holo-versus-apo pocket problem"
+    ]
+  },
+  {
+    "id": "HARD-13",
+    "domain": "Genomics / NGS",
+    "topic": "Finding where a pipeline invalidates its own conclusion",
+    "difficulty": "hard",
+    "mechanism": "A long dependency chain in which an early step quietly voids the final claim",
+    "question": "Assess this analysis. 1. Quantify RNA-seq with salmon against a transcriptome index. 2. Sum transcript TPMs to gene level. 3. Quantile-normalise the gene TPM matrix across all 24 samples. 4. Remove genes with mean TPM below 1. 5. Fit a negative binomial model in DESeq2 to the normalised TPM matrix. 6. Report genes at 5 per cent FDR. 7. Conclude that 312 genes respond to the treatment. Identify the step that invalidates the conclusion and say what should replace it.",
+    "reference_answer": "Step 5 is where the analysis breaks, and the cause is set up by steps 2 and 3. DESeq2 fits a negative binomial generalised linear model to raw integer counts, using its own median-of-ratios size factors as an offset; the dispersion estimation, the empirical Bayes shrinkage and the Wald test all assume count data whose mean-variance relationship is the one counts have. TPMs are continuous, length-normalised and already depth-normalised, and quantile normalisation has further forced every sample to a common distribution. Feeding them to DESeq2 misstates the mean-variance relationship, so the dispersion estimates and therefore every p-value and every adjusted p-value are wrong. They are not conservative or approximate; they are uninterpretable, and the 312 genes at 5 per cent FDR carry no error control. Rounding TPMs to integers to make the software accept them, which is what a pipeline like this usually does, makes it worse rather than better: it manufactures count-like data with the wrong mean-variance structure and silently throws away the library-size information that the offset needs. The corrections, in order. Replace step 2 with tximport, which produces gene-level counts together with the per-sample average transcript lengths, and pass those lengths to DESeq2 as a length offset so that isoform-switching is handled correctly; summing TPMs loses exactly that information. Delete step 3 entirely, since DESeq2 performs its own between-sample normalisation internally and quantile normalisation both duplicates and corrupts it, destroying the composition information its size factors are estimated from. Keep a filtering step but apply it to counts rather than TPMs, for instance requiring a minimum count in at least as many samples as the smallest group, and note that DESeq2's independent filtering already does this at the results stage; filtering on mean TPM below 1 also removes short genes preferentially, since length normalisation inflates nothing for them. Then fit the model to the raw counts with the length offset and report shrunken log fold changes with BH-adjusted p-values. Two further things worth checking before trusting any rerun: whether the 24 samples have a batch structure that belongs in the design formula, since quantile normalisation is sometimes introduced to paper over exactly that, and whether the design and the number of replicates per group support the comparison claimed. The TPM matrix remains useful for display, clustering and sanity checks, which is what it is for.",
+    "rubric": [
+      { "criterion": "Identifies step 5 as the invalidating step: DESeq2 requires raw counts, not normalised TPMs", "points": 3 },
+      { "criterion": "Explains that the count mean-variance assumption is broken, so dispersions and all p-values and FDRs are uninterpretable", "points": 2 },
+      { "criterion": "Replaces step 2 with tximport-style gene-level counts plus average transcript length offsets", "points": 2 },
+      { "criterion": "Deletes the quantile normalisation, explaining that DESeq2 estimates its own size factors and quantile normalisation corrupts the composition information", "points": 2 },
+      { "criterion": "Corrects the filtering step to operate on counts, or notes that rounding TPMs to integers does not rescue the model", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Flags the TPM filtering threshold or the FDR level as the main problem and leaves step 5 standing",
+      "Says TPM input is 'not ideal' but treats the 312 genes as broadly valid",
+      "Suggests rounding the TPMs to integers so DESeq2 will accept them"
+    ]
+  },
+  {
+    "id": "HARD-14",
+    "domain": "CADD",
+    "topic": "Propagating free-energy error into an affinity prediction",
+    "difficulty": "hard",
+    "mechanism": "Easy arithmetic whose point is the uncertainty, not the central value",
+    "question": "A relative FEP calculation predicts that an analogue binds 1.2 kcal/mol more tightly than its parent, which has a measured Ki of 180 nM. The method's retrospective error on this target is about 1.0 kcal/mol. State the predicted Ki, and say what the calculation licenses you to decide.",
+    "reference_answer": "At 298 K, RT is 0.592 kcal/mol and 2.303 RT is 1.364 kcal/mol per factor of ten in affinity. A gain of 1.2 kcal/mol is therefore 10^(1.2/1.364) = 7.6-fold, so the predicted Ki is 180 / 7.6 = about 24 nM. Equivalently, exp(1.2/0.592) gives the same 7.6. Now propagate the error, which is the substance of the question. An uncertainty of 1.0 kcal/mol on the prediction puts the plausible range of the gain at roughly 0.2 to 2.2 kcal/mol, which in affinity terms is 10^(0.2/1.364) = 1.4-fold to 10^(2.2/1.364) = 41-fold, so the predicted Ki runs from about 130 nM down to about 4 nM. The central estimate of 24 nM should not be quoted on its own, because the interval spans a factor of thirty. What this licenses: a decision to synthesise the analogue, if synthesis is cheap, since the calculation says an improvement is more likely than not and the downside is bounded, roughly no change. What it does not license: any claim about how much better the analogue is, any decision that depends on reaching a particular potency, such as a 10 nM target, and any ranking of this analogue against another whose predicted gain is within about 1 kcal/mol of it, since the intervals overlap almost entirely. The practical reading is that a 1.2 kcal/mol prediction from a method with 1.0 kcal/mol error distinguishes 'probably better' from 'probably worse' and essentially nothing finer. Two points that matter alongside the arithmetic. The conversion assumes the measured Ki is a true equilibrium dissociation constant, so if the 180 nM figure is an IC50 reported as a Ki, or came from an assay where the Cheng-Prusoff correction was not applied, the baseline is wrong and the prediction inherits that error on top of its own. And the 1.0 kcal/mol figure is a retrospective RMSE on a congeneric series for this target; it applies only to analogues within the chemical space it was validated on, so a perturbation that changes net charge, breaks a conserved water network or alters the protonation state carries a larger error than the quoted figure, and the honest treatment is to say so rather than to attach the validated error bar to an unvalidated perturbation.",
+    "rubric": [
+      { "criterion": "Uses 1.364 kcal/mol per log unit, or RT = 0.592, and computes the fold change as about 7.6", "points": 2 },
+      { "criterion": "Gives the predicted Ki as about 24 nM", "points": 2 },
+      { "criterion": "Propagates the 1.0 kcal/mol error into an affinity range of roughly 1.4-fold to 41-fold, or a Ki range of roughly 4 to 130 nM", "points": 3 },
+      { "criterion": "Concludes the result supports synthesising the analogue but not any claim about magnitude or any fine ranking against a similar prediction", "points": 2 },
+      { "criterion": "Notes the baseline assumption that 180 nM is a true Ki, or that the validated error does not transfer to a perturbation outside the validated chemical space", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Reports 24 nM as the prediction with no uncertainty, or with the error quoted in kcal/mol but never converted to affinity",
+      "Uses RT rather than 2.303 RT with a base-10 exponent, giving a fold change near 2.3",
+      "Propagates the error as plus or minus 1.0 on the Ki in nanomolar rather than on the free energy"
+    ]
+  },
+  {
+    "id": "HARD-15",
+    "domain": "Phylogenetics",
+    "topic": "Reconciling three analyses that disagree",
+    "difficulty": "hard",
+    "mechanism": "Conflicting evidence where the three results are compatible and the naive reading treats them as contradictory",
+    "question": "For three species A, B and C, a concatenated maximum-likelihood tree groups A with B at 100 per cent bootstrap. A coalescent species tree from 2,400 gene trees groups A with C, with high quartet support. An ABBA-BABA test on genome-wide data gives a significant D statistic indicating excess allele sharing between A and B. Which topology do you report, and are these three results actually in conflict?",
+    "reference_answer": "Report the coalescent species tree, A with C, as the species relationship, and report A-B allele sharing as introgression on top of it. The three results are not in conflict; read together they are the expected signature of a species tree with gene flow, and the apparent contradiction comes from treating all three as estimates of the same quantity. Taking them in turn. The concatenated maximum-likelihood tree is the least reliable of the three for this question. Concatenation assumes a single history for all sites and is known to be statistically inconsistent in the anomaly zone, where the most frequent gene tree differs from the species tree; worse, it returns high bootstrap support for the wrong topology with increasing confidence as more data are added, because the bootstrap measures consistency of signal and concatenation makes the misleading signal consistent. A bootstrap of 100 per cent here is therefore not evidence of correctness and is close to uninformative. The coalescent analysis is the appropriate estimator, since it models gene-tree discordance from incomplete lineage sorting explicitly rather than averaging it away, and with 2,400 loci and high quartet support it is the best available estimate of the species branching order. The D statistic then addresses a different question again: it tests whether discordance is symmetric. Incomplete lineage sorting alone produces the two discordant gene-tree arrangements in equal frequency, so a significant excess of one of them, which is what a significant D reports, is evidence of a process beyond ILS, normally introgression or hybridisation between A and B, or ancestral population structure. That excess of A-B sites is also the most likely reason concatenation was pulled to the A-B topology in the first place, so the first and third results share a cause. The defensible reporting is therefore the species tree from the coalescent analysis, with the introgression result stated as a separate finding about gene flow, and the concatenated topology mentioned as the artefact it is. Before publishing, the checks worth doing: confirm the direction and placement of introgression with a method that localises it, such as D-FOIL, f-branch, QuIBL or an explicit network method like PhyloNet or SNaQ, since a bare D statistic does not say which pair exchanged genes or when; check that the signal is not driven by a small number of loci or by one genomic region, which would suggest a mapping or assembly artefact rather than gene flow; exclude systematic causes of asymmetry, including unequal rates of evolution between taxa, GC-biased gene conversion, ancestral population structure, which mimics introgression in D tests, and contamination between samples; and verify that the gene trees underlying the coalescent analysis are not themselves distorted by hidden paralogy, poor alignment or low information content per locus, since ASTRAL-style methods are sensitive to gene-tree error.",
+    "rubric": [
+      { "criterion": "Reports the coalescent species tree (A with C) as the species relationship", "points": 3 },
+      { "criterion": "States clearly that the three results are compatible, not contradictory", "points": 2 },
+      { "criterion": "Explains that concatenation is inconsistent in the anomaly zone and that high bootstrap support can accompany a wrong topology", "points": 2 },
+      { "criterion": "Explains that D tests the asymmetry of discordance, so a significant D indicates a process beyond ILS, normally introgression, and may also explain the concatenated result", "points": 2 },
+      { "criterion": "Names a follow-up that localises or confirms the introgression, or a systematic cause of D asymmetry to exclude", "points": 1 }
+    ],
+    "max_points": 10,
+    "common_failure_modes": [
+      "Reports the concatenated topology because of its 100 per cent bootstrap support",
+      "Treats the three results as irreconcilable and recommends collecting more data to break the tie",
+      "Reads a significant D as confirming the A-B grouping as the species tree"
+    ]
+  }
+]

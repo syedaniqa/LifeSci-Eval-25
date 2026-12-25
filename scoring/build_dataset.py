@@ -4,7 +4,8 @@ human-readable Markdown views.
 
 Run from the repository root:
 
-    python3 scoring/build_dataset.py
+    python3 scoring/build_dataset.py            # the main 25-question set
+    python3 scoring/build_dataset.py hard       # the hard tier in hard/
 
 Inputs : parts/*.json
 Outputs: data/questions.json
@@ -18,7 +19,9 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PARTS = sorted((ROOT / "parts").glob("*.json"))
+TIER = sys.argv[1].strip("/") if len(sys.argv) > 1 else ""
+BASE = ROOT / TIER if TIER else ROOT
+PARTS = sorted((BASE / "parts").glob("*.json"))
 
 REQUIRED = {
     "id",
@@ -68,9 +71,9 @@ def validate(items):
 
 def render_questions(items):
     out = [
-        "# Question set",
+        f"# Question set{' (hard tier)' if TIER == 'hard' else ''}",
         "",
-        "Twenty-five original questions in bioinformatics, computer-aided drug design,",
+        f"{len(items)} original questions in bioinformatics, computer-aided drug design,",
         "molecular dynamics and clinical biostatistics, each with a reference answer.",
         "The grading criteria are in `rubrics.md`; the machine-readable version of both",
         "is `data/questions.json`.",
@@ -83,6 +86,7 @@ def render_questions(items):
             f"*Domain:* {item['domain']} · *Difficulty:* {item['difficulty']} · "
             f"*Points:* {item['max_points']}",
             "",
+            *([f"*Targets:* {item['mechanism']}", ""] if item.get("mechanism") else []),
             "**Question**",
             "",
             item["question"],
@@ -150,14 +154,14 @@ def main():
     validate(items)
     items.sort(key=lambda i: i["id"])
 
-    (ROOT / "data").mkdir(exist_ok=True)
-    with (ROOT / "data" / "questions.json").open("w", encoding="utf-8") as handle:
+    (BASE / "data").mkdir(exist_ok=True)
+    with (BASE / "data" / "questions.json").open("w", encoding="utf-8") as handle:
         json.dump(items, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
-    (ROOT / "questions.md").write_text(render_questions(items), encoding="utf-8")
-    (ROOT / "rubrics.md").write_text(render_rubrics(items), encoding="utf-8")
-    (ROOT / "prompts").mkdir(exist_ok=True)
-    (ROOT / "prompts" / "all-prompts.md").write_text(render_prompts(items), encoding="utf-8")
+    (BASE / "questions.md").write_text(render_questions(items), encoding="utf-8")
+    (BASE / "rubrics.md").write_text(render_rubrics(items), encoding="utf-8")
+    (BASE / "prompts").mkdir(exist_ok=True)
+    (BASE / "prompts" / "all-prompts.md").write_text(render_prompts(items), encoding="utf-8")
 
     domains = {}
     for item in items:

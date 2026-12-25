@@ -3,7 +3,8 @@
 
 Run from the repository root:
 
-    python3 scoring/score.py
+    python3 scoring/score.py            # the main 25-question set
+    python3 scoring/score.py hard       # the hard tier in hard/
 
 Inputs : data/questions.json
          results/scores.csv   (one row per question per criterion per model)
@@ -27,9 +28,11 @@ import sys
 from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-QUESTIONS = ROOT / "data" / "questions.json"
-SCORES = ROOT / "results" / "scores.csv"
-SUMMARY = ROOT / "results" / "summary.md"
+TIER = sys.argv[1].strip("/") if len(sys.argv) > 1 else ""
+BASE = ROOT / TIER if TIER else ROOT
+QUESTIONS = BASE / "data" / "questions.json"
+SCORES = BASE / "results" / "scores.csv"
+SUMMARY = BASE / "results" / "summary.md"
 
 
 def load_questions():
@@ -77,7 +80,11 @@ def load_scores(questions):
 
 
 def pct(num, den):
-    return f"{100 * num / den:.0f}%" if den else "n/a"
+    """One decimal unless the figure is exactly whole, so 149.5/150 does not read as 100%."""
+    if not den:
+        return "n/a"
+    v = 100 * num / den
+    return f"{v:.0f}%" if abs(v - round(v)) < 1e-9 else f"{v:.1f}%"
 
 
 def build_summary(questions, rows):
