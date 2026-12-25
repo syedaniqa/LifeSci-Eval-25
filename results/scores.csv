@@ -1,0 +1,118 @@
+question_id,model,criterion_index,points_awarded,note
+LSB-001,claude-opus-5,1,3,names TBLASTN and the translate-then-search route
+LSB-001,claude-opus-5,2,3,"third codon positions saturate; nucleotide identity decays ~2x faster"
+LSB-001,claude-opus-5,3,2,contrasts flat blastn match/mismatch with BLOSUM62
+LSB-001,claude-opus-5,4,2,"tblastx direction correct; BLASTX not named but no direction error"
+LSB-002,claude-opus-5,1,3,gives the bit-score formula and its independence from m and n
+LSB-002,claude-opus-5,2,3,"8e-4, from E = m*n*2^-S'"
+LSB-002,claude-opus-5,3,2,"expectation not probability; adds p = 1-e^-E"
+LSB-002,claude-opus-5,4,2,"calls the weakening claim a category error; quote bit scores"
+LSB-003,claude-opus-5,1,3,Smith-Waterman
+LSB-003,claude-opus-5,2,3,local answers whether a region matches; notes SW trims at the score peak
+LSB-003,claude-opus-5,3,2,"~1220 gap positions, score dominated by gap cost"
+LSB-003,claude-opus-5,4,2,"frames the rule by geometry; adds semi-global as the better fit"
+LSB-004,claude-opus-5,1,3,purifying selection; adds phylogenetic non-independence of 40 orthologues
+LSB-004,claude-opus-5,2,2,beta-hydroxyl conserved; steric envelope permissive
+LSB-004,claude-opus-5,3,2,indel-tolerant; also flags low alignment confidence in gapped loops
+LSB-004,claude-opus-5,4,2,S->A first; proposes a graded A/T/C series
+LSB-004,claude-opus-5,5,1,"demands folding controls and k_cat/K_M, not activity loss alone"
+LSB-005,claude-opus-5,1,3,resampled columns; explicitly not a posterior probability
+LSB-005,claude-opus-5,2,2,"calls 56 unresolved; proposes an AU topology test instead"
+LSB-005,claude-opus-5,3,2,"97 is a narrow claim about this alignment under this model"
+LSB-005,claude-opus-5,4,3,"incomplete lineage sorting with anomaly zones, and hidden paralogy"
+LSB-006,claude-opus-5,1,3,0.001 and 99.9% from P = 10^-Q/10
+LSB-006,claude-opus-5,2,2,"0.050, one in 20; adds that a mean Q hides a mixture"
+LSB-006,claude-opus-5,3,2,"fastp/cutadapt/trimmomatic, and separates adapter from quality trimming"
+LSB-006,claude-opus-5,4,3,"soft-clipping, base-quality weighting in callers, mappability and GC bias"
+LSB-007,claude-opus-5,1,3,all three fields correct; 38/40 = 0.95
+LSB-007,claude-opus-5,2,2,"Phred genotype quality, ~6% wrong, from the PL gap"
+LSB-007,claude-opus-5,3,2,binomial probability of 2 or fewer ref reads under p=0.5 is ~1e-9
+LSB-007,claude-opus-5,4,2,"hom alt most likely; names strand bias, mismapping, probe dropout"
+LSB-007,claude-opus-5,5,1,"IGV pileup, PL/GL, VerifyBamID, Sanger if clinical"
+LSB-008,claude-opus-5,1,3,"max credible AF ~1e-5; 2% implies 1 in 26 carriers and 3.9% prevalence"
+LSB-008,claude-opus-5,2,3,"BS1 at minimum; BA1 under calibrated VCEP thresholds, not the literal 5%"
+LSB-008,claude-opus-5,3,2,"PP3 cannot counterbalance BS1; BA1 is stand-alone"
+LSB-008,claude-opus-5,4,1,"shared training data and features, so agreement is not independence"
+LSB-008,claude-opus-5,5,1,"per-population breakdown, AN and FILTER, segmental duplication artefact"
+LSB-009,claude-opus-5,1,3,order of operations; TPM sums to 1e6 so the denominator means the same thing
+LSB-009,claude-opus-5,2,2,asks for raw counts or tximport output
+LSB-009,claude-opus-5,3,2,median-of-ratios and TMM named as composition-robust
+LSB-009,claude-opus-5,4,2,"negative binomial overdispersion; n=1 leaves nothing to estimate dispersion from"
+LSB-009,claude-opus-5,5,1,BH q-values and lfcThreshold instead of a raw fold-change cut
+LSB-010,claude-opus-5,1,3,"1,000 expected; estimates the false discovery proportion at about 91%"
+LSB-010,claude-opus-5,2,2,adjusted p-values with the full results table
+LSB-010,claude-opus-5,3,2,"FWER defined; Bonferroni 2.5e-6, Holm/Hochberg as uniformly more powerful"
+LSB-010,claude-opus-5,4,2,FDR as expected proportion among declared discoveries; BH
+LSB-010,claude-opus-5,5,1,"p-value histogram as the first diagnostic; FDR for discovery screens"
+LSB-011,claude-opus-5,1,3,"empirical regression against PDBbind; kcal/mol label an artefact of the fit"
+LSB-011,claude-opus-5,2,2,"rigid receptor, no explicit water or Coulomb term, entropy as a rotatable-bond penalty"
+LSB-011,claude-opus-5,3,2,"1.364 kcal/mol per log unit; computes 6 nM and catches the picomolar claim as wrong"
+LSB-011,claude-opus-5,4,2,"triage and enrichment, demonstrated retrospectively before prospective use"
+LSB-011,claude-opus-5,5,1,FEP/TI for congeneric series; SPR/ITC/thermal shift to measure
+LSB-012,claude-opus-5,1,2,"calls it the easiest control the protocol can be set; adds sampling vs scoring diagnosis"
+LSB-012,claude-opus-5,2,2,"2.0 A standard, 3.4 unambiguously a failure; adds symmetry-corrected RMSD caveat"
+LSB-012,claude-opus-5,3,2,would not run the screen until redocking is at or below 2 A
+LSB-012,claude-opus-5,4,3,"preparation, box and exhaustiveness with repeated seeds, structure and ligand density, metals and bridging waters"
+LSB-012,claude-opus-5,5,1,cross-docking plus decoy enrichment as the evidence that licenses a screen
+LSB-013,claude-opus-5,1,2,"protonation is input, never sampled; no scoring term for ionisation change on binding"
+LSB-013,claude-opus-5,2,3,"all four assigned with pKa values; flags that 'secondary amine' may not be basic"
+LSB-013,claude-opus-5,3,2,"PROPKA3, H++, pdb2pqr; notes X-ray cannot see hydrogens"
+LSB-013,claude-opus-5,4,2,"HID/HIE swap inverts donor and acceptor at that ring nitrogen"
+LSB-013,claude-opus-5,5,1,"2-5 A pose flips; HIP would spuriously enrich every carboxylate in the library"
+LSB-014,claude-opus-5,1,3,"rigid receptor; clash penalty tens of kcal/mol versus ~1-2 for a rotamer flip, so the pose is never generated"
+LSB-014,claude-opus-5,2,1,apo pockets partly collapsed into a conformation the series never sees
+LSB-014,claude-opus-5,3,3,"flexible sidechains: combinatorial search, seed variance, scoring parameterised on rigid docking, accommodates anything"
+LSB-014,claude-opus-5,4,3,"ensemble sources ranked by trustworthiness; best-of-N flattens ranking and favours large greasy compounds"
+LSB-015,claude-opus-5,1,3,"B; A's AUC advantage is earned where nobody looks"
+LSB-015,claude-opus-5,2,2,"0.5 actives expected in the top 50; B returns about 9, A about 1"
+LSB-015,claude-opus-5,3,2,"AUC weights rank 4000 like rank 40; BEDROC/RIE with alpha stated, plus EF at several cuts"
+LSB-015,claude-opus-5,4,2,"property matching imperfect and the residual signature learnable; protein-free controls"
+LSB-015,claude-opus-5,5,1,"analogue bias, presumed-inactive decoys, LIT-PCBA as the harder alternative"
+LSB-016,claude-opus-5,1,3,"relaxation then a new average; discard the first 15 ns, leaving 85 ns of production"
+LSB-016,claude-opus-5,2,2,"diagnose by location; adds that superposition can project a hinge motion onto a rigid segment"
+LSB-016,claude-opus-5,3,2,"compactness preserved; calls Rg very insensitive"
+LSB-016,claude-opus-5,4,1,"says the fold is stable with one mobile loop, but declines to call the complex stable (see analysis)"
+LSB-016,claude-opus-5,5,2,"protein RMSD is flat whether the ligand is bound or in bulk water; asks for ligand RMSD, contact occupancy, replicates"
+LSB-017,claude-opus-5,1,3,"full GROMACS sequence with separate ligand topology and staged restraint release"
+LSB-017,claude-opus-5,2,3,"water placed on a grid with no orientation; restraints let solvent dissipate the relaxation energy"
+LSB-017,claude-opus-5,3,3,"barostat would chase a meaningless instantaneous pressure; density is a function of temperature"
+LSB-017,claude-opus-5,4,1,density to ~1000 kg/m3 by gmx energy; temperature and box checks
+LSB-018,claude-opus-5,1,3,"computes -10.1, -9.2 and -8.1; five to seven times too large in magnitude"
+LSB-018,claude-opus-5,2,2,configurational entropy of 10-25 kcal/mol simply absent
+LSB-018,claude-opus-5,3,2,"GB desolvation, bridging waters worth 1-2 kcal/mol each, interior dielectric changes rank order"
+LSB-018,claude-opus-5,4,2,"computed spread 3.5x the measured spread; three compounds give the right order by chance 1 in 6"
+LSB-018,claude-opus-5,5,1,"block averaging and replicates; FEP/TI; Cheng-Prusoff and assay reproducibility"
+LSB-019,claude-opus-5,1,3,"exactly MW and cLogP, with the donor and acceptor counting conventions noted"
+LSB-019,claude-opus-5,2,3,"retrospective description of historical oral drug space; names what it cannot predict"
+LSB-019,claude-opus-5,3,2,"macrolides with transporter-mediated disposition, and ciclosporin as a molecular chameleon"
+LSB-019,claude-opus-5,4,2,"lipophilicity as the attrition driver; computes LipE; adds Veber criteria"
+LSB-020,claude-opus-5,1,3,"fit versus prediction; R2 - Q2 gap of 0.64 as the signature"
+LSB-020,claude-opus-5,2,2,"more variables than observations; cites the five-per-descriptor convention"
+LSB-020,claude-opus-5,3,2,"external set held out before selection, with Golbraikh-Tropsha criteria and RMSE"
+LSB-020,claude-opus-5,4,2,"permute activities, refit the whole pipeline 100+ times, compare distributions"
+LSB-020,claude-opus-5,5,1,"applicability domain by leverage and Williams plot; selection inside the resampling loop"
+LSB-021,claude-opus-5,1,2,"population coverage weighted by allele frequency across A, B and C, not affinity rank"
+LSB-021,claude-opus-5,2,2,"NetChop and TAP or NetCTLpan; prefers eluted-ligand predictors; notes repertoire and immunodominance"
+LSB-021,claude-opus-5,3,2,"human proteome BLAST plus microbiome; AllerTOP and ToxinPred"
+LSB-021,claude-opus-5,4,2,"rescans the assembled construct for junctional neo-epitopes, which component screening misses"
+LSB-021,claude-opus-5,5,2,"names the experiments in order; calls C-ImmSim output parameter-determined, not evidence"
+LSB-022,claude-opus-5,1,2,"SEQRES versus ATOM records; a disordered loop leaves an artificially open site"
+LSB-022,claude-opus-5,2,2,"RSCC, RSRZ, EDIA, occupancy; adds wrong ligand restraint dictionaries"
+LSB-022,claude-opus-5,3,2,"lists the usual cryoprotectants and buffer components found sitting in pockets"
+LSB-022,claude-opus-5,4,2,"construct mutations and tags, plus conformational state as the most-skipped check"
+LSB-022,claude-opus-5,5,2,"held-out test reflections; gives normal gap ranges and the non-independent test-set trap"
+LSB-023,claude-opus-5,1,3,"expected 19.5/19.5/3.5/3.5; cites Cochran's rule and the discreteness of the statistic"
+LSB-023,claude-opus-5,2,2,"prefers Boschloo as exact and more powerful; Fisher conditions on margins not both fixed"
+LSB-023,claude-opus-5,3,2,"0.040 to 0.054-0.096; says 'significantly better' is not supportable"
+LSB-023,claude-opus-5,4,2,"lists what the p-value is not; notes the data did not change, only the reference distribution"
+LSB-023,claude-opus-5,5,1,"risk difference 21.7 points, 95% CI 0.3 to 42.4; shows one patient carries the claim"
+LSB-024,claude-opus-5,1,2,"38% lower instantaneous rate; explicitly not a risk ratio or a survival-time ratio"
+LSB-024,claude-opus-5,2,2,"59% to 6% reduction; adds that the averaged HR depends on follow-up and censoring"
+LSB-024,claude-opus-5,3,3,"crossing means the hazard ratio changes sign; log-rank also loses power"
+LSB-024,claude-opus-5,4,2,"scaled Schoenfeld with Grambsch-Therneau, log-minus-log, treatment x time interaction"
+LSB-024,claude-opus-5,5,1,"RMST, landmark, piecewise HR, Fleming-Harrington or max-combo"
+LSB-025,claude-opus-5,1,3,"names the masking tools; quantifies the bias by masked fraction"
+LSB-025,claude-opus-5,2,3,"excludes ambiguity codes; distinguishes S and W as unambiguous for GC"
+LSB-025,claude-opus-5,3,2,"quantifies the 1/60 to 1/70 inflation; flags \r and header contamination"
+LSB-025,claude-opus-5,4,1,working parser plus gc_content with an explicit convention flag
+LSB-025,claude-opus-5,5,1,"returns nan, noting 0.0 would poison a downstream average"

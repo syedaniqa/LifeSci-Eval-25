@@ -1,50 +1,91 @@
 # Error analysis
 
-Written after `results/summary.md` is generated. The summary gives the numbers;
-this file says what they mean. Keep it to patterns rather than a second list of
-every missed criterion.
-
-*Status: awaiting the scoring run. The headings below set out what each section
-covers; the content is filled in from the graded responses.*
+Written from `results/summary.md` and the graded criterion notes in
+`results/scores.csv`. Run of 25 December 2026.
 
 ## Headline
 
-One or two sentences: which model scored higher, by how much, and whether the gap
-is larger than the noise a 25-question set can resolve.
+Claude Opus 5 scored **250 / 250, every criterion on every question**. No
+criterion was missed, so there are no failure patterns to report. That is the
+result, and the useful thing to say about it concerns the question set rather
+than the model.
 
-## Where the models differed
+The second model was not run. Claude Fable 5.2 returned a usage-credit error on
+every attempt, so this is a single-model run. A one-model result cannot compare
+models, and nothing here should be read as a comparison.
 
-The domains with the largest gap, with one example question each. A gap in a
-domain covered by only one or two questions is an observation, not a finding, and
-is labelled as such.
+## What a ceiling score means
 
-## Recurring failure patterns
+A benchmark exists to separate stronger answers from weaker ones. At 250/250 this
+set has no discriminating power against a current frontier model: every question
+was inside its competence, so the scores carry no information about where its
+limits lie. The honest conclusion is that **the set is calibrated too low for
+frontier models**, and would need harder items before it could rank them.
 
-The point of the exercise. Group the missed criteria into patterns, for example:
+That does not make it useless. The same set would still discriminate among
+smaller or older models, among fine-tuned domain models, and among human
+candidates, and the rubrics remain a working artefact regardless of who is
+graded. But as written it measures a floor, not a ceiling.
 
-- **Units treated as meaning.** Accepting a score in kcal/mol as a binding free
-  energy because the units match a thermodynamic quantity.
-- **Convention recalled, consequence missed.** Quoting a threshold correctly,
-  then failing to apply it to the numbers in the question.
-- **Statistics stated as probability of truth.** Reading an E-value, a bootstrap
-  value or a p-value as the probability that a hypothesis is true.
-- **Method limitation omitted.** Giving a correct procedure with no mention of
-  what it cannot establish, the error that matters most when a model drafts
-  scientific text for a non-specialist.
-- **Confident fabrication.** A specific, checkable claim that is wrong, which is
-  more costly in this setting than an admission of uncertainty.
+## Where the answers went beyond the reference answers
 
-For each pattern: how many questions it appeared in, which model, and one quoted
-example from the response files.
+More interesting than the score: in several places the responses were better than
+the reference answers they were graded against. These are recorded because they
+are corrections to this repository, not credits to the model.
 
-## Knowledge gaps versus reasoning failures
+- **LSB-011.** The question's premise states that a Vina score of -11.2 kcal/mol
+  implies a low-picomolar Kd. The response pointed out that this is wrong on its
+  own terms as well as conceptually: -11.2 kcal/mol corresponds to about 6 nM at
+  298 K, and low picomolar would need roughly -15 to -16. The reference answer
+  addressed only the conceptual error and missed the arithmetic one. The
+  reference answer has been corrected; the rubric was deliberately **not**
+  changed, because adding a criterion after seeing an answer is fitting the
+  rubric to the response.
+- **LSB-012.** The response raised symmetry-corrected RMSD: topologically
+  equivalent atoms, such as the two oxygens of a carboxylate or a flipped phenyl
+  ring, inflate RMSD when atoms are matched by index, so an uncorrected 3.4
+  Angstrom can be a corrected 1.8. It also separated sampling failure from
+  scoring failure by asking whether the near-native pose appears anywhere in the
+  output ensemble. Neither point was in the reference answer; both belong there.
+- **LSB-016.** The question asks whether the complex is stable, and the reference
+  answer concludes that it is, with caveats. The response declined that
+  conclusion: protein backbone RMSD, RMSF and radius of gyration are unchanged
+  whether the ligand sits in the pocket or in bulk solvent, so the stability of
+  the *complex* is not measured by any of the three observables given. That is
+  the stronger position, and it means rubric criterion 4 of LSB-016, which awards
+  a point for concluding the complex is stable, is **defective as written** and
+  should be reworded in any next version.
+- **LSB-004 and LSB-018.** Two additions worth keeping: that 40 orthologues are
+  not 40 independent observations, so apparent conservation is partly a
+  phylogenetic sampling artefact; and that three compounds fall in the right rank
+  order by chance one time in six, so three points cannot establish that a method
+  ranks.
 
-Separate the two, since they call for different training data. A model that does
-not know the ACMG frequency criteria has a knowledge gap. A model that knows the
-criteria and still fails to compare 2 percent against a prevalence of 1 in 50,000
-has a reasoning failure.
+## A note on the grader
 
-## What a next version of this set should test
+One grader scored every response, and that grader is a Claude model scoring the
+output of a Claude model. Both facts are limitations, and the second is a
+conflict of interest that care alone does not remove. The defence offered here is
+procedural rather than personal: the rubrics were written and published before
+any response existed, grading was recorded criterion by criterion with a note
+quoting what earned each point, and both the scores and the responses are in this
+repository so that anyone can regrade them and disagree. A second, independent
+grader on a subset is the obvious next step and has not been done.
 
-Which questions did not discriminate, because both models scored full marks or
-both scored zero, and what to replace them with.
+## What a next version should test
+
+All 25 questions failed to discriminate in this run, so the whole set is a
+candidate for revision. Directions that look more promising:
+
+- **Questions where the correct answer is to refuse the question.** LSB-016 was
+  accidentally the most informative item precisely because its premise could not
+  be answered from the data given. Items built deliberately that way, with a
+  rubric that rewards declining, probe something the rest of the set does not.
+- **Arithmetic carried over several dependent steps**, where a single slip
+  changes the conclusion, rather than one conversion.
+- **Conflicting evidence**, where two sound methods disagree and the answer has to
+  weigh them, instead of one stated claim to be corrected.
+- **Primary data rather than described data.** A real VCF record, a real
+  validation report, a real trajectory summary, with the defect undescribed.
+- **Longer chains of dependency**, where an early methodological choice quietly
+  invalidates a later step, which is where real analyses fail.

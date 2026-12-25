@@ -92,7 +92,33 @@ It groups the missed criteria into recurring patterns rather than listing them
 again, and distinguishes a gap in domain knowledge from a reasoning failure,
 since the two call for different training data.
 
-## 7. Limitations
+## 7. What the December 2026 run actually did
+
+The run in `results/` departed from section 3 in ways that matter, so they are
+recorded here rather than left for a reader to infer.
+
+- **One model, not two.** Claude Opus 5 answered all 25. Claude Fable 5.2 was
+  dispatched the same questions and returned a usage-credit error every time, so
+  no second model was collected. The results are therefore a single-model run and
+  support no comparison.
+- **Batched, not one conversation per question.** The 25 were answered in two
+  sessions, questions 1 to 13 and 14 to 25, rather than 25 fresh conversations.
+  Answers within a batch could in principle influence one another, and a batched
+  session tends to produce shorter answers than a dedicated one. This was a cost
+  decision, and it is the clearest deviation from the protocol above.
+- **Access restricted to the prompt sheet.** Each session was instructed to read
+  `prompts/all-prompts.md` and nothing else in the repository, since the
+  reference answers and rubrics sit beside it. Both reported complying. The
+  restriction was instructed, not enforced, so it rests on that report.
+- **LSB-023 was re-run alone.** The published version of that question contained
+  an error (see the commit history: the stated expected counts and p-value were
+  inconsistent with its own table). It was corrected and re-asked as a single
+  question, so its answer is to the corrected wording that now appears here.
+- **The grader is a Claude model.** Scoring was done by Claude Opus 5, the same
+  model whose answers were being scored. See the note in
+  `analysis/error-analysis.md`.
+
+## 8. Limitations
 
 Stated plainly, because a benchmark that oversells itself is worse than none:
 

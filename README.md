@@ -90,9 +90,26 @@ also states the limitations of a set this size.
 
 ## Results
 
-*The question set, rubrics and harness are complete. The two-model scoring run is
-in progress; `results/summary.md` and `analysis/error-analysis.md` will carry the
-numbers and the failure-pattern analysis when it is done.*
+One model has been run, on 25 December 2026.
+
+| Model | Score | Questions graded |
+| --- | --- | --- |
+| Claude Opus 5 | **250 / 250 (100%)** | 25 of 25 |
+
+It answered every criterion on every question. A second model was dispatched the
+same 25 questions but could not be run, so this is a single-model result and
+supports no comparison between models.
+
+A ceiling score is a finding about the questions, not a compliment to the model:
+**this set does not discriminate at the frontier**, and would need harder items
+before it could rank current models. In several places the answers were also
+better than the reference answers they were graded against, and those reference
+answers have been corrected — with the rubrics deliberately left unchanged, since
+adding a criterion after seeing a response is fitting the rubric to the answer.
+[analysis/error-analysis.md](analysis/error-analysis.md) sets out both, names a
+rubric criterion the run showed to be defective, and says what a harder version
+should test. [PROTOCOL.md](PROTOCOL.md) section 7 records how the run departed
+from the collection rules, and who did the grading.
 
 ## A note on provenance
 

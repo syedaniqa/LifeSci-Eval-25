@@ -1,17 +1,20 @@
 # Model responses
 
 One file per question per model, named `<model>/<question-id>.md`, for example
-`model-a/LSB-001.md`.
+`claude-opus-5/LSB-001.md`. Responses are saved verbatim, including any preamble
+or hedging, so the grading can be checked or repeated.
 
-Save each response verbatim, including any preamble or hedging, so that the
-grading can be checked or repeated later. Collection rules — fresh conversation
-per question, question text sent unchanged, default settings, no retries — are in
-[../PROTOCOL.md](../PROTOCOL.md).
+Collection rules are in [../PROTOCOL.md](../PROTOCOL.md), and section 7 there
+records how the December 2026 run departed from them.
 
-A short header at the top of each file helps:
+Each file starts with:
 
 ```
 Model: <name and version as the provider states it>
 Date: YYYY-MM-DD
 Settings: default, no tools
 ```
+
+To add a model, make a directory named for it, drop one file per question in,
+grade against `../rubrics.md` into `../results/scores.csv`, and rerun
+`python3 scoring/score.py`.
